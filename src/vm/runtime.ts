@@ -134,3 +134,28 @@ export function __vm0(bc: number[], K: unknown[], C: unknown[], args: unknown[])
 export function emitRuntimeSource(name = "__vm0"): string {
   return __vm0.toString().replace(/^function\s+__vm0/, "function " + name);
 }
+
+/** Per-build key (a odd, b) derived from a seed string (FNV-1a). */
+export function keyFromSeed(seed: string): [number, number] {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  const a = (((h & 0x7fff) * 2) + 1) & 0xffff; // odd
+  const b = (h >>> 13) & 0xffff;
+  return [a, b];
+}
+
+/** Encode a bytecode array with a position-dependent XOR key (reversible). */
+export function encodeBytecode(bc: number[], a: number, b: number): number[] {
+  const out = new Array(bc.length);
+  for (let i = 0; i < bc.length; i++) out[i] = bc[i] ^ (((i * a) + b) & 0xffff);
+  return out;
+}
+
+/** Source of the inline decoder the obfuscated bundle must run before `__vm0`. */
+export function emitDecoderSource(name: string, a: number, b: number): string {
+  // Mangled on purpose: the attacker must recover this to decode any program/data.
+  return `function ${name}(e){var o=new Array(e.length),i=0;for(;i<e.length;i++){o[i]=e[i]^((i*${a}+${b})&65535);}return o;}`;
+}

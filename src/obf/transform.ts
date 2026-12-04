@@ -12,7 +12,7 @@ import _traverse from "@babel/traverse";
 import _generate from "@babel/generator";
 import * as t from "@babel/types";
 import { compileFunction, CompileError } from "../vm/compile.js";
-import { emitRuntimeSource } from "../vm/runtime.js";
+import { emitRuntimeSource, keyFromSeed, encodeBytecode, emitDecoderSource } from "../vm/runtime.js";
 
 const traverse: typeof _traverse = (_traverse as any).default ?? _traverse;
 const generate: typeof _generate = (_generate as any).default ?? _generate;
@@ -22,7 +22,10 @@ export type Level = "A" | "D" | "E";
 export interface ObfOptions {
   vmFns?: string[]; // kernel function names to virtualize (D, E)
   dataExports?: string[]; // const export names to data-virtualize (E only)
+  seed?: string; // when set, bytecode is key-encoded and decoded inline (interpreter obfuscation)
 }
+
+const DECODER = "__vd";
 
 export interface ObfResult {
   code: string;
@@ -47,9 +50,18 @@ function parseExpr(src: string): t.Expression {
   return (ast.program.body[0] as t.ExpressionStatement).expression;
 }
 
-function vmCall(bc: number[], consts: unknown[], caps: string[], paramNames: string[]): string {
+function vmCall(
+  bc: number[],
+  consts: unknown[],
+  caps: string[],
+  paramNames: string[],
+  key: [number, number] | null,
+): string {
   const K = "[" + consts.map(serializeConst).join(",") + "]";
-  return `__vm0(${JSON.stringify(bc)},${K},[${caps.join(",")}],[${paramNames.join(",")}])`;
+  const bcText = key
+    ? `${DECODER}(${JSON.stringify(encodeBytecode(bc, key[0], key[1]))})`
+    : JSON.stringify(bc);
+  return `__vm0(${bcText},${K},[${caps.join(",")}],[${paramNames.join(",")}])`;
 }
 
 /**
@@ -88,6 +100,7 @@ export function obfuscate(src: string, level: Level, opts: ObfOptions = {}): Obf
   const ast = parse(src, { sourceType: "module" });
   const vmFns = level === "A" ? [] : opts.vmFns ?? [];
   const dataExports = level === "E" ? opts.dataExports ?? [] : [];
+  const key = level !== "A" && opts.seed ? keyFromSeed(opts.seed) : null;
   let used = false;
 
   traverse(ast, {
@@ -101,7 +114,7 @@ export function obfuscate(src: string, level: Level, opts: ObfOptions = {}): Obf
       }
       try {
         const prog = compileFunction(path.node);
-        const call = vmCall(prog.bc, prog.consts, prog.caps, params as string[]);
+        const call = vmCall(prog.bc, prog.consts, prog.caps, params as string[], key);
         path.node.body = t.blockStatement([t.returnStatement(parseExpr(call))]);
         used = true;
         log.push(`vm ${name} (bc=${prog.bc.length}, consts=${prog.consts.length}, caps=[${prog.caps.join(",")}])`);
@@ -116,7 +129,7 @@ export function obfuscate(src: string, level: Level, opts: ObfOptions = {}): Obf
       const builder = t.functionExpression(null, [], t.blockStatement([t.returnStatement(path.node.init as t.Expression)]));
       try {
         const prog = compileFunction(builder);
-        path.node.init = parseExpr(vmCall(prog.bc, prog.consts, prog.caps, []));
+        path.node.init = parseExpr(vmCall(prog.bc, prog.consts, prog.caps, [], key));
         used = true;
         log.push(`data ${id.name} (bc=${prog.bc.length}, consts=${prog.consts.length})`);
       } catch (e) {
@@ -127,6 +140,11 @@ export function obfuscate(src: string, level: Level, opts: ObfOptions = {}): Obf
   });
 
   const body = generate(ast, { comments: false, compact: false }).code;
-  const code = used ? emitRuntimeSource("__vm0") + "\n\n" + body + "\n" : body + "\n";
-  return { code, log };
+  let runtime = "";
+  if (used) {
+    runtime = emitRuntimeSource("__vm0");
+    if (key) runtime += "\n" + emitDecoderSource(DECODER, key[0], key[1]);
+    runtime += "\n\n";
+  }
+  return { code: runtime + body + (used ? "\n" : ""), log };
 }

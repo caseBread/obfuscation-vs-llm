@@ -66,6 +66,20 @@ describe("blockdrop obfuscation preserves behavior (equivalence gate)", () => {
     });
   }
 
+  it("seeded E (encoded bytecode) stays equivalent and hides the raw bytecode", async () => {
+    const { code, log } = obfuscate(SRC, "E", { vmFns: VM_FNS, dataExports: DATA, seed: "mtg-2026" });
+    expect(log.some((l) => l.startsWith("data CATALOG"))).toBe(true);
+    expect(code).toContain("__vd("); // decoder call present
+    const file = join(tmp, "blockdrop-Eseed.mjs");
+    writeFileSync(file, code);
+    const mod: any = await import(pathToFileURL(file).href + "?t=" + Date.now());
+    expect(mod.CATALOG).toEqual(orig.CATALOG);
+    for (let i = 0; i < 120; i++) {
+      const g = randGrid(ri(2, 5), ri(2, 4));
+      expect(mod.clearLines(structuredClone(g))).toEqual(orig.clearLines(structuredClone(g)));
+    }
+  });
+
   it("level E erases the CATALOG literal structure from the source", async () => {
     const { code: codeA } = await buildMod("A");
     const { code: codeE } = await buildMod("E");
