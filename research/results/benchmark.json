@@ -1,0 +1,64 @@
+{
+  "node": "v22.19.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "iterations": 50000,
+  "rounds": 9,
+  "rows": [
+    {
+      "level": "A",
+      "bytes": 552,
+      "gzipBytes": 341,
+      "initMedianUs": 0.4612500000000068,
+      "medianMs": 1.5936669999999822,
+      "relativeToA": 1,
+      "verifiedFunctions": 2,
+      "fallbacks": 0,
+      "mismatches": 0
+    },
+    {
+      "level": "B",
+      "bytes": 763,
+      "gzipBytes": 438,
+      "initMedianUs": 0.38554199999998673,
+      "medianMs": 2.0315420000000017,
+      "relativeToA": 1.2747594070781565,
+      "verifiedFunctions": 2,
+      "fallbacks": 0,
+      "mismatches": 0
+    },
+    {
+      "level": "C",
+      "bytes": 1966,
+      "gzipBytes": 831,
+      "initMedianUs": 0.36037499999997635,
+      "medianMs": 9.14016700000002,
+      "relativeToA": 5.735305430808395,
+      "verifiedFunctions": 2,
+      "fallbacks": 0,
+      "mismatches": 0
+    },
+    {
+      "level": "D",
+      "bytes": 6408,
+      "gzipBytes": 1226,
+      "initMedianUs": 0.36237499999992906,
+      "medianMs": 111.90945800000009,
+      "relativeToA": 70.22135615533317,
+      "verifiedFunctions": 2,
+      "fallbacks": 0,
+      "mismatches": 0
+    },
+    {
+      "level": "E",
+      "bytes": 6876,
+      "gzipBytes": 1318,
+      "initMedianUs": 0.5455830000000788,
+      "medianMs": 103.98199999999997,
+      "relativeToA": 65.24700580485204,
+      "verifiedFunctions": 2,
+      "fallbacks": 0,
+      "mismatches": 0
+    }
+  ]
+}

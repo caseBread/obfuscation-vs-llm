@@ -1,0 +1,668 @@
+{
+  "seed": "catalog-ablation-20261125",
+  "node": "v22.19.0",
+  "upstream": "93dfa7eaf785043d038a4e5f20ba358d90f6edd9",
+  "expectedFrozen10Block": {
+    "source": "90aec2196734ebe27f4ccbfb41909ff79cce65a3c33de0f56202af8f875291bf",
+    "contract": "21ad33092151a656026ccab6ada438ab5386e7f7dc7fd1e5d9a86856aca50324",
+    "tests": "860295ee78023454f52c3ed155f1254b477a90a0fe576717e7cd96897009d914"
+  },
+  "extractedSha256": "a0d4992c0d15881edad646458af36171be1738e0247428d16c9f5d6e33378971",
+  "exactInputMatch": false,
+  "rows": [
+    {
+      "game": "10block",
+      "level": "A",
+      "filename": "10block-A.mjs",
+      "bytes": 8494,
+      "sha256": "d89da9b4032941af94a3fca1dd950f7d62e87d1404e6956b6aa4cbef053fa1bc",
+      "vmCount": 0,
+      "coordinateLiterals": 27,
+      "calls": 339,
+      "verifiedFunctions": 10,
+      "mismatches": 0,
+      "applied": [],
+      "fallbacks": []
+    },
+    {
+      "game": "10block",
+      "level": "B",
+      "filename": "10block-B.mjs",
+      "bytes": 9211,
+      "sha256": "a374281ee653e04e53b16a9d56a7b7dc07c40980ff91d77dc848f93161b1b392",
+      "vmCount": 0,
+      "coordinateLiterals": 27,
+      "calls": 339,
+      "verifiedFunctions": 10,
+      "mismatches": 0,
+      "applied": [],
+      "fallbacks": []
+    },
+    {
+      "game": "10block",
+      "level": "C",
+      "filename": "10block-C.mjs",
+      "bytes": 14366,
+      "sha256": "fcf33162fe629e7e15e5a70ac67101b0d71ae90f1041cfff93c6c90ce25296e2",
+      "vmCount": 0,
+      "coordinateLiterals": 27,
+      "calls": 339,
+      "verifiedFunctions": 10,
+      "mismatches": 0,
+      "applied": [
+        {
+          "target": "line",
+          "pass": "C"
+        },
+        {
+          "target": "square",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@275",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@283",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@301",
+          "pass": "C"
+        },
+        {
+          "target": "lineBonus",
+          "pass": "C"
+        },
+        {
+          "target": "streakMultiplier",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@371",
+          "pass": "C"
+        },
+        {
+          "target": "nextStreak",
+          "pass": "C"
+        },
+        {
+          "target": "moveScore",
+          "pass": "C"
+        }
+      ],
+      "fallbacks": [
+        {
+          "target": "findPieceById",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "createEmptyBoard",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "anonymous@281",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "canPlace",
+          "reason": "overlapping or destructured binding",
+          "to": "B"
+        },
+        {
+          "target": "applyPlacement",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "hasAnyLegalPlacement",
+          "reason": "nested local lifetime",
+          "to": "B"
+        },
+        {
+          "target": "resolveClears",
+          "reason": "nested local lifetime",
+          "to": "B"
+        },
+        {
+          "target": "anonymous@371",
+          "reason": "nested function or capture",
+          "to": "B"
+        }
+      ]
+    },
+    {
+      "game": "10block",
+      "level": "D",
+      "filename": "10block-D.mjs",
+      "bytes": 18064,
+      "sha256": "18b86b4780b93cae61a07eada8922e21030003e46cc1e40706462aac32fccd39",
+      "vmCount": 1,
+      "coordinateLiterals": 27,
+      "calls": 339,
+      "verifiedFunctions": 10,
+      "mismatches": 0,
+      "applied": [
+        {
+          "target": "lineBonus",
+          "pass": "D"
+        },
+        {
+          "target": "streakMultiplier",
+          "pass": "D"
+        },
+        {
+          "target": "nextStreak",
+          "pass": "D"
+        },
+        {
+          "target": "moveScore",
+          "pass": "D"
+        },
+        {
+          "target": "line",
+          "pass": "C"
+        },
+        {
+          "target": "square",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@275",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@283",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@301",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@371",
+          "pass": "C"
+        }
+      ],
+      "fallbacks": [
+        {
+          "target": "findPieceById",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "createEmptyBoard",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "anonymous@281",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "canPlace",
+          "reason": "overlapping or destructured binding",
+          "to": "B"
+        },
+        {
+          "target": "applyPlacement",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "hasAnyLegalPlacement",
+          "reason": "nested local lifetime",
+          "to": "B"
+        },
+        {
+          "target": "resolveClears",
+          "reason": "nested local lifetime",
+          "to": "B"
+        },
+        {
+          "target": "anonymous@371",
+          "reason": "nested function or capture",
+          "to": "B"
+        }
+      ]
+    },
+    {
+      "game": "10block",
+      "level": "E",
+      "filename": "10block-E.mjs",
+      "bytes": 20796,
+      "sha256": "501c6511f1757df8ba62a83313f7f6bfc5e732ed0a210f08ca4a9b518ecae689",
+      "vmCount": 1,
+      "coordinateLiterals": 0,
+      "calls": 339,
+      "verifiedFunctions": 10,
+      "mismatches": 0,
+      "applied": [
+        {
+          "target": "lineBonus",
+          "pass": "D"
+        },
+        {
+          "target": "streakMultiplier",
+          "pass": "D"
+        },
+        {
+          "target": "nextStreak",
+          "pass": "D"
+        },
+        {
+          "target": "moveScore",
+          "pass": "D"
+        },
+        {
+          "target": "CATALOG",
+          "pass": "E"
+        },
+        {
+          "target": "line",
+          "pass": "C"
+        },
+        {
+          "target": "square",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@?",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@?",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@275",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@283",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@301",
+          "pass": "C"
+        },
+        {
+          "target": "anonymous@371",
+          "pass": "C"
+        }
+      ],
+      "fallbacks": [
+        {
+          "target": "findPieceById",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "createEmptyBoard",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "anonymous@281",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "canPlace",
+          "reason": "overlapping or destructured binding",
+          "to": "B"
+        },
+        {
+          "target": "applyPlacement",
+          "reason": "nested function or capture",
+          "to": "B"
+        },
+        {
+          "target": "hasAnyLegalPlacement",
+          "reason": "nested local lifetime",
+          "to": "B"
+        },
+        {
+          "target": "resolveClears",
+          "reason": "nested local lifetime",
+          "to": "B"
+        },
+        {
+          "target": "anonymous@371",
+          "reason": "nested function or capture",
+          "to": "B"
+        }
+      ]
+    },
+    {
+      "game": "sokoban",
+      "level": "A",
+      "filename": "sokoban-A.mjs",
+      "bytes": 446,
+      "sha256": "ca2ae89b28eff1ac47f585bca917077ab6203660772152f8120dfc2da817492d",
+      "vmCount": 0,
+      "coordinateLiterals": 0,
+      "calls": 35,
+      "verifiedFunctions": 1,
+      "mismatches": 0,
+      "applied": [],
+      "fallbacks": []
+    },
+    {
+      "game": "sokoban",
+      "level": "B",
+      "filename": "sokoban-B.mjs",
+      "bytes": 612,
+      "sha256": "5eceb87aff547f2bb4702364e95f25809ddb05676e80eced19f3ad8a625c64be",
+      "vmCount": 0,
+      "coordinateLiterals": 0,
+      "calls": 35,
+      "verifiedFunctions": 1,
+      "mismatches": 0,
+      "applied": [],
+      "fallbacks": []
+    },
+    {
+      "game": "sokoban",
+      "level": "C",
+      "filename": "sokoban-C.mjs",
+      "bytes": 1870,
+      "sha256": "78ee69224f74c392653fe3091ae788f80540ce9455ddf8a13ba9684ddd10d107",
+      "vmCount": 0,
+      "coordinateLiterals": 0,
+      "calls": 35,
+      "verifiedFunctions": 1,
+      "mismatches": 0,
+      "applied": [
+        {
+          "target": "move",
+          "pass": "C"
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "game": "sokoban",
+      "level": "D",
+      "filename": "sokoban-D.mjs",
+      "bytes": 5989,
+      "sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+      "vmCount": 1,
+      "coordinateLiterals": 0,
+      "calls": 35,
+      "verifiedFunctions": 1,
+      "mismatches": 0,
+      "applied": [
+        {
+          "target": "move",
+          "pass": "D"
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "game": "sokoban",
+      "level": "E",
+      "filename": "sokoban-E.mjs",
+      "bytes": 5989,
+      "sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+      "vmCount": 1,
+      "coordinateLiterals": 0,
+      "calls": 35,
+      "verifiedFunctions": 1,
+      "mismatches": 0,
+      "applied": [
+        {
+          "target": "move",
+          "pass": "D"
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "game": "gomoku",
+      "level": "A",
+      "filename": "gomoku-A.mjs",
+      "bytes": 1274,
+      "sha256": "1016b8c857f17b7e83050ace721e5b7e057852ac81a9a67794031668d241b803",
+      "vmCount": 0,
+      "coordinateLiterals": 0,
+      "calls": 170,
+      "verifiedFunctions": 5,
+      "mismatches": 0,
+      "applied": [],
+      "fallbacks": []
+    },
+    {
+      "game": "gomoku",
+      "level": "B",
+      "filename": "gomoku-B.mjs",
+      "bytes": 1483,
+      "sha256": "cba7b6690eb6f300de2913185b3cab301bca0792e646718e823f24216fc245ee",
+      "vmCount": 0,
+      "coordinateLiterals": 0,
+      "calls": 170,
+      "verifiedFunctions": 5,
+      "mismatches": 0,
+      "applied": [],
+      "fallbacks": []
+    },
+    {
+      "game": "gomoku",
+      "level": "C",
+      "filename": "gomoku-C.mjs",
+      "bytes": 4435,
+      "sha256": "53f7199d62ee5a9368110923d91680e27f3207caafa6b6adbb2bee746c97e580",
+      "vmCount": 0,
+      "coordinateLiterals": 0,
+      "calls": 170,
+      "verifiedFunctions": 5,
+      "mismatches": 0,
+      "applied": [
+        {
+          "target": "inBounds",
+          "pass": "C"
+        },
+        {
+          "target": "canPlay",
+          "pass": "C"
+        },
+        {
+          "target": "countRay",
+          "pass": "C"
+        },
+        {
+          "target": "lineLength",
+          "pass": "C"
+        },
+        {
+          "target": "wins",
+          "pass": "C"
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "game": "gomoku",
+      "level": "D",
+      "filename": "gomoku-D.mjs",
+      "bytes": 7290,
+      "sha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+      "vmCount": 1,
+      "coordinateLiterals": 0,
+      "calls": 170,
+      "verifiedFunctions": 5,
+      "mismatches": 0,
+      "applied": [
+        {
+          "target": "inBounds",
+          "pass": "D"
+        },
+        {
+          "target": "canPlay",
+          "pass": "D"
+        },
+        {
+          "target": "countRay",
+          "pass": "D"
+        },
+        {
+          "target": "lineLength",
+          "pass": "D"
+        },
+        {
+          "target": "wins",
+          "pass": "D"
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "game": "gomoku",
+      "level": "E",
+      "filename": "gomoku-E.mjs",
+      "bytes": 7290,
+      "sha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+      "vmCount": 1,
+      "coordinateLiterals": 0,
+      "calls": 170,
+      "verifiedFunctions": 5,
+      "mismatches": 0,
+      "applied": [
+        {
+          "target": "inBounds",
+          "pass": "D"
+        },
+        {
+          "target": "canPlay",
+          "pass": "D"
+        },
+        {
+          "target": "countRay",
+          "pass": "D"
+        },
+        {
+          "target": "lineLength",
+          "pass": "D"
+        },
+        {
+          "target": "wins",
+          "pass": "D"
+        }
+      ],
+      "fallbacks": []
+    }
+  ],
+  "published": {
+    "source": "https://claude.ai/artifact/HaQXjZ6W4nZipWbLryHMzT",
+    "date": "2026-11-25",
+    "model": "claude-sonnet-5-5",
+    "unit": "input/output/thinking tokens in thousands, time in seconds, cost in USD",
+    "columns": [
+      "level",
+      "run",
+      "passedOf76",
+      "inputK",
+      "outputK",
+      "thinkingK",
+      "requests",
+      "seconds",
+      "usd"
+    ],
+    "rows": [
+      [
+        "D",
+        1,
+        76,
+        289.7,
+        14.4,
+        6.7,
+        5,
+        98.4,
+        0.724
+      ],
+      [
+        "D",
+        2,
+        76,
+        290.2,
+        14.8,
+        6.5,
+        5,
+        102.4,
+        0.728
+      ],
+      [
+        "D",
+        3,
+        76,
+        216.1,
+        12.8,
+        5.7,
+        4,
+        90.6,
+        0.561
+      ],
+      [
+        "E",
+        1,
+        76,
+        682.9,
+        13.9,
+        2.3,
+        11,
+        104.6,
+        1.504
+      ],
+      [
+        "E",
+        2,
+        74,
+        781.5,
+        17.6,
+        5.7,
+        12,
+        125.5,
+        1.739
+      ],
+      [
+        "E",
+        3,
+        76,
+        903.7,
+        14.4,
+        2.6,
+        14,
+        108.8,
+        1.952
+      ]
+    ]
+  },
+  "publishedMedians": {
+    "inputK": {
+      "D": 289.7,
+      "E": 781.5,
+      "changePercent": 169.76182257507764
+    },
+    "requests": {
+      "D": 5,
+      "E": 12,
+      "changePercent": 140
+    },
+    "seconds": {
+      "D": 98.4,
+      "E": 108.8,
+      "changePercent": 10.56910569105689
+    },
+    "usd": {
+      "D": 0.724,
+      "E": 1.739,
+      "changePercent": 140.19337016574588
+    }
+  },
+  "newModelRuns": []
+}
