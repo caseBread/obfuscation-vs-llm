@@ -4,6 +4,8 @@
 
 **11월 25일 실험의 로컬 재현 결과**는 [HTML 보고서](research/results/report.html)에 있다. 10Block의 37종 카탈로그, D/E 출력 파일, 각 패스의 실제 적용 대상, 기존 AI 복원 6회의 중앙값을 확인할 수 있다. 원 실험의 추출 모듈·숨은 테스트·프롬프트와 이번 입력의 차이도 기록했다.
 
+**12월 4일 추가 실험**은 GPT-6-Luna low로 세 게임의 번들을 다시 복원하고 게임별 시나리오를 채점했다. [Luna low 결과 보고서](research/luna/report.html) · [실행 절차](research/luna/README.md)
+
 ## 설치와 실행
 
 Node.js 22.12 이상에서 저장소 루트에서 실행한다.
@@ -106,7 +108,7 @@ node dist/cli.js --verify --level E --seed build-2026 examples/kernel.js
 
 `npm run reproduce`는 공개 10Block 커밋의 `pieces.ts`와 `engine.ts`에서 선언을 추출한다. 점수 계산식 두 개는 같은 커밋의 `game.ts`에서 함수로 분리했다. 원 저작권 표시는 `research/10block/LICENSE`에 있다. D의 점수 커널 4개와 E의 추가 대상 `CATALOG`를 결과 JSON에 기록한다. 모든 번들에서 37개 항목 전체와 ID 조회의 객체 동일성을 검사한다. Sokoban과 Gomoku에는 독립 작성한 작은 대조 커널을 사용해 E=D를 바이트 단위로 검사한다. [10Block 고정 소스](https://github.com/viliceq/10block/tree/93dfa7eaf785043d038a4e5f20ba358d90f6edd9)
 
-HTML의 AI 복원 비용 표는 원 보고서 실행 6회의 중앙값을 재계산한 결과다. `research/published-runs.json`에 출처와 단위를 담았다. 새 측정은 `results.json`의 번들 검증 행에 있다. 동일 조건에서 모델 비용을 다시 측정하려면 당시 추출 모듈·계약·숨은 테스트·프롬프트·실행기와 인증된 고정 모델이 필요하다. 원 프롬프트와 숨은 채점기를 확보하지 못해 이번 실행의 AI 복원 횟수는 0이다. [원 실험의 동결 해시](https://claude.ai/artifact/DxLu1u9FcU3dXCjYacUpjk) · [11월 25일 실행별 기록](https://claude.ai/artifact/HaQXjZ6W4nZipWbLryHMzT)
+HTML의 AI 복원 비용 표는 원 보고서 실행 6회의 중앙값을 재계산한 결과다. `research/published-runs.json`에 출처와 단위를 담았다. 새 측정은 `results.json`의 번들 검증 행에 있다. 동일 조건에서 모델 비용을 다시 측정하려면 당시 추출 모듈·계약·숨은 테스트·프롬프트·실행기와 인증된 고정 모델이 필요하다. 원 프롬프트와 숨은 채점기를 확보하지 못해 동일 조건의 Sonnet 재실행은 0회다. 별도 Luna low 프로토콜로 측정한 27회는 위의 12월 4일 보고서에 기록했다. [원 실험의 동결 해시](https://claude.ai/artifact/DxLu1u9FcU3dXCjYacUpjk) · [11월 25일 실행별 기록](https://claude.ai/artifact/HaQXjZ6W4nZipWbLryHMzT)
 
 ## 위협모델과 측정 한계
 

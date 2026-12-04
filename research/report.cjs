@@ -80,6 +80,6 @@ ${table(
   )}</details>
 <h2>재현 범위</h2><p>공개 10Block 커밋에서 규칙과 카탈로그를 다시 추출했다. 추출물의 SHA-256은 <code>${r.extractedSha256}</code>이며, 11월 lab에서 동결한 참조 모듈의 해시는 <code>${r.expectedFrozen10Block.source}</code>다. 당시 계약·숨은 테스트 76개·복원 프롬프트와 실행기를 확보하지 못했다. 원 모델에 대한 인증도 확인되지 않아 비용 효과의 독립 재측정은 미완료다.</p>
 <p>원 프로토콜은 <code>claude-sonnet-5-5</code>를 고정하고 매번 새 격리 프로세스에서 번들과 공개 계약만 제공했다. 정적 REA 도구, 캐시 읽기·쓰기 0 확인, 1,800초 제한을 사용했다. 유한한 fuzz 결과는 검사한 입력에 대한 증거다. 실행 환경에서는 초기화된 카탈로그를 읽을 수 있다.</p>
-<footer><a href="results.json">검증 기록 JSON</a> · <a href="${r.published.source}">원 실행 기록</a> · <a href="https://claude.ai/artifact/DxLu1u9FcU3dXCjYacUpjk">동결 해시</a> · <a href="https://github.com/viliceq/10block/tree/${r.upstream}">10Block 소스와 라이선스</a></footer></main></html>`
+<footer><a href="../luna/report.html">후속 실험 · Luna low 27회</a> · <a href="results.json">검증 기록 JSON</a> · <a href="${r.published.source}">원 실행 기록</a> · <a href="https://claude.ai/artifact/DxLu1u9FcU3dXCjYacUpjk">동결 해시</a> · <a href="https://github.com/viliceq/10block/tree/${r.upstream}">10Block 소스와 라이선스</a></footer></main></html>`
 }
 module.exports = { renderReport }

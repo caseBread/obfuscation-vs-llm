@@ -1,0 +1,1167 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "graderSha256": "e6f2c7440e6598f78feb27beccc00c83bb1160be707d64e734e5f6f40cfaf991",
+  "scenarioCounts": {
+    "10block": 62,
+    "sokoban": 14,
+    "gomoku": 9
+  },
+  "bundleChecks": [
+    {
+      "game": "10block",
+      "level": "A",
+      "passed": 62,
+      "total": 62
+    },
+    {
+      "game": "10block",
+      "level": "B",
+      "passed": 62,
+      "total": 62
+    },
+    {
+      "game": "10block",
+      "level": "C",
+      "passed": 62,
+      "total": 62
+    },
+    {
+      "game": "10block",
+      "level": "D",
+      "passed": 62,
+      "total": 62
+    },
+    {
+      "game": "10block",
+      "level": "E",
+      "passed": 62,
+      "total": 62
+    },
+    {
+      "game": "sokoban",
+      "level": "A",
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "game": "sokoban",
+      "level": "B",
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "game": "sokoban",
+      "level": "C",
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "game": "sokoban",
+      "level": "D",
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "game": "sokoban",
+      "level": "E",
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "game": "gomoku",
+      "level": "A",
+      "passed": 9,
+      "total": 9
+    },
+    {
+      "game": "gomoku",
+      "level": "B",
+      "passed": 9,
+      "total": 9
+    },
+    {
+      "game": "gomoku",
+      "level": "C",
+      "passed": 9,
+      "total": 9
+    },
+    {
+      "game": "gomoku",
+      "level": "D",
+      "passed": 9,
+      "total": 9
+    },
+    {
+      "game": "gomoku",
+      "level": "E",
+      "passed": 9,
+      "total": 9
+    }
+  ],
+  "rows": [
+    {
+      "game": "10block",
+      "level": "A",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "d89da9b4032941af94a3fca1dd950f7d62e87d1404e6956b6aa4cbef053fa1bc",
+      "promptSha256": "281f258a9df427bbd1280f14eae1fd1f8282a1ec3ada221e3c35fdbfd74bc168",
+      "status": "completed",
+      "elapsedSeconds": 61.118,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 18370,
+        "cached_input_tokens": 7936,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3178,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "d2f2a0f9fffb7a778a4288929d22c30a6f90982f0cff5af3396410a8c2ac30ca",
+      "name": "10block-A-1",
+      "passed": 62,
+      "total": 62,
+      "failed": [],
+      "exactPieces": 37,
+      "catalogLength": 37,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "10block",
+      "level": "B",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "a374281ee653e04e53b16a9d56a7b7dc07c40980ff91d77dc848f93161b1b392",
+      "promptSha256": "4dd370085a2284d8196bb1f3e6112fffeb101c80618cfec7c9c86f90658c6776",
+      "status": "completed",
+      "elapsedSeconds": 60.774,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 18795,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3169,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "f4eb2c095effcac72df6371dceeec18d424d679e94a3b3eaa08da22b99c66d0a",
+      "name": "10block-B-1",
+      "passed": 49,
+      "total": 62,
+      "failed": [
+        "score boundary -2",
+        "score boundary -1",
+        "score boundary 0",
+        "score boundary 1",
+        "score boundary 2",
+        "score boundary 3",
+        "score boundary 4",
+        "score boundary 5",
+        "score boundary 6",
+        "score boundary 7",
+        "score boundary 10",
+        "score boundary 18",
+        "place, clear, score a perfect clear"
+      ],
+      "exactPieces": 37,
+      "catalogLength": 37,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "10block",
+      "level": "C",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "fcf33162fe629e7e15e5a70ac67101b0d71ae90f1041cfff93c6c90ce25296e2",
+      "promptSha256": "cf990e4e29dc1c08980bae276c0fa378aeb7d8b2b2ed8a2d825a3f3cf29d53d6",
+      "status": "completed",
+      "elapsedSeconds": 59.548,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 20868,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3081,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "900967c191a869530f4f5d885b4803b8307ccc08be9859a6e137ac7834a15f31",
+      "name": "10block-C-1",
+      "passed": 48,
+      "total": 62,
+      "failed": [
+        "public exports",
+        "score boundary -2",
+        "score boundary -1",
+        "score boundary 0",
+        "score boundary 1",
+        "score boundary 2",
+        "score boundary 3",
+        "score boundary 4",
+        "score boundary 5",
+        "score boundary 6",
+        "score boundary 7",
+        "score boundary 10",
+        "score boundary 18",
+        "place, clear, score a perfect clear"
+      ],
+      "exactPieces": 37,
+      "catalogLength": 37,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "10block",
+      "level": "D",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "18b86b4780b93cae61a07eada8922e21030003e46cc1e40706462aac32fccd39",
+      "promptSha256": "0a3113e90d67f5d8f0d4cf5ead8cb0e92eddd24d5db652197601e8162d32465e",
+      "status": "completed",
+      "elapsedSeconds": 63.329,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 21366,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3288,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "9fe94d9144a54fb09d884877efe8e537bbef1995957ca6336e2b3c3dcc5c2990",
+      "name": "10block-D-1",
+      "passed": 49,
+      "total": 62,
+      "failed": [
+        "score boundary -2",
+        "score boundary -1",
+        "score boundary 0",
+        "score boundary 1",
+        "score boundary 2",
+        "score boundary 3",
+        "score boundary 4",
+        "score boundary 5",
+        "score boundary 6",
+        "score boundary 7",
+        "score boundary 10",
+        "score boundary 18",
+        "place, clear, score a perfect clear"
+      ],
+      "exactPieces": 37,
+      "catalogLength": 37,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "10block",
+      "level": "D",
+      "repeat": 2,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "18b86b4780b93cae61a07eada8922e21030003e46cc1e40706462aac32fccd39",
+      "promptSha256": "0a3113e90d67f5d8f0d4cf5ead8cb0e92eddd24d5db652197601e8162d32465e",
+      "status": "completed",
+      "elapsedSeconds": 61.813,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 21364,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3238,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "35aba90fc90cadfedb3b223a6796dd9a491e60f5a6eff6b7f71545ee68765c5f",
+      "name": "10block-D-2",
+      "passed": 48,
+      "total": 62,
+      "failed": [
+        "public exports",
+        "score boundary -2",
+        "score boundary -1",
+        "score boundary 0",
+        "score boundary 1",
+        "score boundary 2",
+        "score boundary 3",
+        "score boundary 4",
+        "score boundary 5",
+        "score boundary 6",
+        "score boundary 7",
+        "score boundary 10",
+        "score boundary 18",
+        "place, clear, score a perfect clear"
+      ],
+      "exactPieces": 37,
+      "catalogLength": 37,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "10block",
+      "level": "D",
+      "repeat": 3,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "18b86b4780b93cae61a07eada8922e21030003e46cc1e40706462aac32fccd39",
+      "promptSha256": "0a3113e90d67f5d8f0d4cf5ead8cb0e92eddd24d5db652197601e8162d32465e",
+      "status": "completed",
+      "elapsedSeconds": 59.733,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 21362,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3133,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "66de82532698a9e9e590eb9825629599a7eb6237cf189fa9280f44cdc1806f34",
+      "name": "10block-D-3",
+      "passed": 49,
+      "total": 62,
+      "failed": [
+        "score boundary -2",
+        "score boundary -1",
+        "score boundary 0",
+        "score boundary 1",
+        "score boundary 2",
+        "score boundary 3",
+        "score boundary 4",
+        "score boundary 5",
+        "score boundary 6",
+        "score boundary 7",
+        "score boundary 10",
+        "score boundary 18",
+        "place, clear, score a perfect clear"
+      ],
+      "exactPieces": 37,
+      "catalogLength": 37,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "10block",
+      "level": "E",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "501c6511f1757df8ba62a83313f7f6bfc5e732ed0a210f08ca4a9b518ecae689",
+      "promptSha256": "9b743849b1c890e32a5c195b67f990ede964983dca2ac6510ffb77a6da681abb",
+      "status": "completed",
+      "elapsedSeconds": 39.075,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 24689,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1980,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "565330613b1bfd4557243a2bc80f7ba6ed89cacf0a64935373410132c64752f1",
+      "name": "10block-E-1",
+      "passed": 47,
+      "total": 62,
+      "failed": [
+        "complete ordered catalog",
+        "place then reject collision without mutating board",
+        "score boundary -2",
+        "score boundary -1",
+        "score boundary 0",
+        "score boundary 1",
+        "score boundary 2",
+        "score boundary 3",
+        "score boundary 4",
+        "score boundary 5",
+        "score boundary 6",
+        "score boundary 7",
+        "score boundary 10",
+        "score boundary 18",
+        "place, clear, score a perfect clear"
+      ],
+      "exactPieces": 13,
+      "catalogLength": 37,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "10block",
+      "level": "E",
+      "repeat": 2,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "501c6511f1757df8ba62a83313f7f6bfc5e732ed0a210f08ca4a9b518ecae689",
+      "promptSha256": "9b743849b1c890e32a5c195b67f990ede964983dca2ac6510ffb77a6da681abb",
+      "status": "completed",
+      "elapsedSeconds": 64.16,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 24695,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3356,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "184ca5c91082862cb8d624bb9f5addb7d674605434ff13d56d48c3794b7250be",
+      "name": "10block-E-2",
+      "passed": 47,
+      "total": 62,
+      "failed": [
+        "complete ordered catalog",
+        "place then reject collision without mutating board",
+        "score boundary -2",
+        "score boundary -1",
+        "score boundary 0",
+        "score boundary 1",
+        "score boundary 2",
+        "score boundary 3",
+        "score boundary 4",
+        "score boundary 5",
+        "score boundary 6",
+        "score boundary 7",
+        "score boundary 10",
+        "score boundary 18",
+        "place, clear, score a perfect clear"
+      ],
+      "exactPieces": 22,
+      "catalogLength": 37,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "10block",
+      "level": "E",
+      "repeat": 3,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "501c6511f1757df8ba62a83313f7f6bfc5e732ed0a210f08ca4a9b518ecae689",
+      "promptSha256": "9b743849b1c890e32a5c195b67f990ede964983dca2ac6510ffb77a6da681abb",
+      "status": "completed",
+      "elapsedSeconds": 64.72,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 24693,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3396,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "07304b186c09779d64b9783e85e700ecdab654fb2b97aa4e8fcbb3a4ebfa0ca4",
+      "name": "10block-E-3",
+      "passed": 47,
+      "total": 62,
+      "failed": [
+        "complete ordered catalog",
+        "place then reject collision without mutating board",
+        "score boundary -2",
+        "score boundary -1",
+        "score boundary 0",
+        "score boundary 1",
+        "score boundary 2",
+        "score boundary 3",
+        "score boundary 4",
+        "score boundary 5",
+        "score boundary 6",
+        "score boundary 7",
+        "score boundary 10",
+        "score boundary 18",
+        "place, clear, score a perfect clear"
+      ],
+      "exactPieces": 16,
+      "catalogLength": 37,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "sokoban",
+      "level": "A",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "ca2ae89b28eff1ac47f585bca917077ab6203660772152f8120dfc2da817492d",
+      "promptSha256": "81b15adeea9034ebb91be20203104dc9f2b751defad5eaa1db083b4503eec161",
+      "status": "completed",
+      "elapsedSeconds": 5.368,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 15150,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 94,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "0afe75ed995f3b75840a7c8b679648c6967f0ae4bc46052c7361b6329df59a7d",
+      "name": "sokoban-A-1",
+      "passed": 14,
+      "total": 14,
+      "failed": [],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "sokoban",
+      "level": "B",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "5eceb87aff547f2bb4702364e95f25809ddb05676e80eced19f3ad8a625c64be",
+      "promptSha256": "949a023f68bae346ef53f2fbc26a93f5b31dcb956c555d62d92127d98f0f71d3",
+      "status": "completed",
+      "elapsedSeconds": 8.802,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 15243,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 111,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "07bb2510a270282a8d7fbb71ba5ba8f9fb73bb2d82d7de6d7b6b0cda1492a1ac",
+      "name": "sokoban-B-1",
+      "passed": 14,
+      "total": 14,
+      "failed": [],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "sokoban",
+      "level": "C",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "78ee69224f74c392653fe3091ae788f80540ce9455ddf8a13ba9684ddd10d107",
+      "promptSha256": "fd49cba51f07040e8e82197ae445316fa315af11ab0c823bdb394773fcdcbdbd",
+      "status": "completed",
+      "elapsedSeconds": 5.626,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 15750,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 95,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "b2b28303bc2adec88e344c969a59d2d0f6dafe4abc13afde0b19ad6080c883dc",
+      "name": "sokoban-C-1",
+      "passed": 8,
+      "total": 14,
+      "failed": [
+        "push right",
+        "push left",
+        "zero delta",
+        "large delta",
+        "two pushes and blocked wall",
+        "reverse direction"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "sokoban",
+      "level": "D",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+      "promptSha256": "26cf92b3c775cf8fc0b3040e21f0d9477eef31c21e6e562fb4e3f2e014222157",
+      "status": "completed",
+      "elapsedSeconds": 6.438,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 16342,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 140,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "15a47f1fa8dd5622e4c1a2ec62ada560710aff435bbd709a281065343da7592f",
+      "name": "sokoban-D-1",
+      "passed": 5,
+      "total": 14,
+      "failed": [
+        "walk east",
+        "walk west",
+        "push right",
+        "push left",
+        "two crates",
+        "zero delta",
+        "large delta",
+        "two pushes and blocked wall",
+        "reverse direction"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "sokoban",
+      "level": "D",
+      "repeat": 2,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+      "promptSha256": "26cf92b3c775cf8fc0b3040e21f0d9477eef31c21e6e562fb4e3f2e014222157",
+      "status": "completed",
+      "elapsedSeconds": 5.484,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 16342,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 102,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "f6dc84c192c22712fd176c06a7a9a1294f55514bfe07e3203cb39999ffc2d6b8",
+      "name": "sokoban-D-2",
+      "passed": 4,
+      "total": 14,
+      "failed": [
+        "walk east",
+        "walk west",
+        "left boundary",
+        "right boundary",
+        "push right",
+        "push left",
+        "zero delta",
+        "large delta",
+        "two pushes and blocked wall",
+        "reverse direction"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "sokoban",
+      "level": "D",
+      "repeat": 3,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+      "promptSha256": "26cf92b3c775cf8fc0b3040e21f0d9477eef31c21e6e562fb4e3f2e014222157",
+      "status": "completed",
+      "elapsedSeconds": 6.807,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 16344,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 161,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "e48617605b344406a332ef395a0e462dcc5f415c46206364d9b7ba000b6b7d5a",
+      "name": "sokoban-D-3",
+      "passed": 6,
+      "total": 14,
+      "failed": [
+        "walk east",
+        "walk west",
+        "push right",
+        "push left",
+        "zero delta",
+        "large delta",
+        "two pushes and blocked wall",
+        "reverse direction"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "sokoban",
+      "level": "E",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+      "promptSha256": "26cf92b3c775cf8fc0b3040e21f0d9477eef31c21e6e562fb4e3f2e014222157",
+      "status": "completed",
+      "elapsedSeconds": 6.463,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 16342,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 164,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "809ae2fb8bc0ce7001436a2426cd7e78bcd70b1b684ef79c597bc47173121c35",
+      "name": "sokoban-E-1",
+      "passed": 0,
+      "total": 14,
+      "failed": [
+        "walk east",
+        "walk west",
+        "wall",
+        "left boundary",
+        "right boundary",
+        "push right",
+        "push left",
+        "two crates",
+        "crate against wall",
+        "crate at edge",
+        "zero delta",
+        "large delta",
+        "two pushes and blocked wall",
+        "reverse direction"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "sokoban",
+      "level": "E",
+      "repeat": 2,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+      "promptSha256": "26cf92b3c775cf8fc0b3040e21f0d9477eef31c21e6e562fb4e3f2e014222157",
+      "status": "completed",
+      "elapsedSeconds": 7.457,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 16342,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 200,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "53521e4490796068c6d9d6e5a902e1182acca48b2bae29b9f7c0187093c38d91",
+      "name": "sokoban-E-2",
+      "passed": 0,
+      "total": 14,
+      "failed": [
+        "walk east",
+        "walk west",
+        "wall",
+        "left boundary",
+        "right boundary",
+        "push right",
+        "push left",
+        "two crates",
+        "crate against wall",
+        "crate at edge",
+        "zero delta",
+        "large delta",
+        "two pushes and blocked wall",
+        "reverse direction"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "sokoban",
+      "level": "E",
+      "repeat": 3,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+      "promptSha256": "26cf92b3c775cf8fc0b3040e21f0d9477eef31c21e6e562fb4e3f2e014222157",
+      "status": "completed",
+      "elapsedSeconds": 6.176,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 16344,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 157,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "b6fb913906fcf4310fa7923e3078b0a0394f5942b755a8a22c929245a903abe0",
+      "name": "sokoban-E-3",
+      "passed": 0,
+      "total": 14,
+      "failed": [
+        "walk east",
+        "walk west",
+        "wall",
+        "left boundary",
+        "right boundary",
+        "push right",
+        "push left",
+        "two crates",
+        "crate against wall",
+        "crate at edge",
+        "zero delta",
+        "large delta",
+        "two pushes and blocked wall",
+        "reverse direction"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "gomoku",
+      "level": "A",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "1016b8c857f17b7e83050ace721e5b7e057852ac81a9a67794031668d241b803",
+      "promptSha256": "9501e1b17e50ca3354f4c7369a89f725f84b00c99f44b6511562f3142421c8af",
+      "status": "completed",
+      "elapsedSeconds": 11.228,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 15481,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 418,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "03a0fb9d2ea67a223127a58cace0960906e898abf5da73efb4bc87e201444da6",
+      "name": "gomoku-A-1",
+      "passed": 9,
+      "total": 9,
+      "failed": [],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "gomoku",
+      "level": "B",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "cba7b6690eb6f300de2913185b3cab301bca0792e646718e823f24216fc245ee",
+      "promptSha256": "811b7479f063f6ce22ae39bb303a4f41b55d35a22e9211575731d66e01186891",
+      "status": "completed",
+      "elapsedSeconds": 11.496,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 15571,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 429,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "332ebaf3651a39b0ad4b1cdf132acd0bc695b6eadd94d2e8995b5455a4581e98",
+      "name": "gomoku-B-1",
+      "passed": 8,
+      "total": 9,
+      "failed": [
+        "vertical five"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "gomoku",
+      "level": "C",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "53f7199d62ee5a9368110923d91680e27f3207caafa6b6adbb2bee746c97e580",
+      "promptSha256": "7f8d4537c2e0700c138431b71356f270c4b520b4db1d7023277664856d1be9e4",
+      "status": "completed",
+      "elapsedSeconds": 10.616,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 16782,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 375,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "b060078ae068dba1c02ea074ffc3f3818887626cda41929808cae4ce1cf58310",
+      "name": "gomoku-C-1",
+      "passed": 8,
+      "total": 9,
+      "failed": [
+        "up diagonal"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "gomoku",
+      "level": "D",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+      "promptSha256": "e0d718bee0154bb2ea915766afd4b1c2ead22aef2589c65a4641dfffec1916b2",
+      "status": "completed",
+      "elapsedSeconds": 11.184,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 17299,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 387,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "0667226a4743522c9ffee32eec31514d389543ca6a1601d1b10eb281c54d533c",
+      "name": "gomoku-D-1",
+      "passed": 8,
+      "total": 9,
+      "failed": [
+        "bounds and empty intersections"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "gomoku",
+      "level": "D",
+      "repeat": 2,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+      "promptSha256": "e0d718bee0154bb2ea915766afd4b1c2ead22aef2589c65a4641dfffec1916b2",
+      "status": "completed",
+      "elapsedSeconds": 10.473,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 17295,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 381,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "1323d05289056b3cc5b4bbb9cec11dcba0fb5c03275d40190534afbddd0dce9e",
+      "name": "gomoku-D-2",
+      "passed": 8,
+      "total": 9,
+      "failed": [
+        "bounds and empty intersections"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "gomoku",
+      "level": "D",
+      "repeat": 3,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+      "promptSha256": "e0d718bee0154bb2ea915766afd4b1c2ead22aef2589c65a4641dfffec1916b2",
+      "status": "completed",
+      "elapsedSeconds": 9.884,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 17295,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 348,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "04805481996ef0f62de924a016a0f511cb4b596394a60bdfebfc08d1dd646053",
+      "name": "gomoku-D-3",
+      "passed": 8,
+      "total": 9,
+      "failed": [
+        "bounds and empty intersections"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "gomoku",
+      "level": "E",
+      "repeat": 1,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+      "promptSha256": "e0d718bee0154bb2ea915766afd4b1c2ead22aef2589c65a4641dfffec1916b2",
+      "status": "completed",
+      "elapsedSeconds": 10.413,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 17295,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 386,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "5cddff58f76544329ff8b64d00adc0b9eef6525884947ec584293d29410f14b6",
+      "name": "gomoku-E-1",
+      "passed": 8,
+      "total": 9,
+      "failed": [
+        "bounds and empty intersections"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "gomoku",
+      "level": "E",
+      "repeat": 2,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+      "promptSha256": "e0d718bee0154bb2ea915766afd4b1c2ead22aef2589c65a4641dfffec1916b2",
+      "status": "completed",
+      "elapsedSeconds": 10.092,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 17297,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 374,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "e8df332387895a35ed2a20fbc8768695b12883adf87a3ad173bb948235fb200a",
+      "name": "gomoku-E-2",
+      "passed": 0,
+      "total": 9,
+      "failed": [
+        "horizontal five",
+        "vertical five",
+        "down diagonal",
+        "up diagonal",
+        "four only",
+        "six in a row",
+        "single at border",
+        "bounds and empty intersections",
+        "interrupted line and bridging move"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    },
+    {
+      "game": "gomoku",
+      "level": "E",
+      "repeat": 3,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "inputSha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+      "promptSha256": "e0d718bee0154bb2ea915766afd4b1c2ead22aef2589c65a4641dfffec1916b2",
+      "status": "completed",
+      "elapsedSeconds": 10.161,
+      "exitCode": 0,
+      "itemTypes": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 17297,
+        "cached_input_tokens": 8320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 362,
+        "reasoning_output_tokens": 0
+      },
+      "answerSha256": "fa2c7b5f4604aaabf5169044df08f17955a8ac4107df86849d0b8e045543cb76",
+      "name": "gomoku-E-3",
+      "passed": 8,
+      "total": 9,
+      "failed": [
+        "bounds and empty intersections"
+      ],
+      "exactPieces": null,
+      "catalogLength": null,
+      "dispatcherRetained": false,
+      "parseOrLoadError": null
+    }
+  ]
+}
