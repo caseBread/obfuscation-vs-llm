@@ -1,0 +1,25 @@
+{
+  "name": "obfusc-lab",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Function-preserving JS obfuscation (bytecode VM + data virtualization) and AI-reconstruction cost harness. Research only; static-analysis threat model.",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@babel/generator": "^7.28.0",
+    "@babel/parser": "^7.28.0",
+    "@babel/traverse": "^7.28.0",
+    "@babel/types": "^7.28.0"
+  },
+  "devDependencies": {
+    "@types/babel__generator": "^7.27.0",
+    "@types/babel__traverse": "^7.28.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

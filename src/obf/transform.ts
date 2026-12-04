@@ -1,0 +1,101 @@
+// Obfuscation transform: rewrite a JS module source into levels A / D / E.
+//
+//  A — passthrough (reference bundle: comments stripped, re-emitted).
+//  D — selected logic kernels compiled to bytecode and replaced by a `__vm0`
+//      call. Non-compilable kernels fall back (left as-is) and are logged.
+//  E — D plus data virtualization: a readable data export (e.g. CATALOG) is
+//      wrapped in a builder and compiled to the same bytecode VM, so its
+//      literal structure vanishes from the source.
+
+import { parse } from "@babel/parser";
+import _traverse from "@babel/traverse";
+import _generate from "@babel/generator";
+import * as t from "@babel/types";
+import { compileFunction, CompileError } from "../vm/compile.js";
+import { emitRuntimeSource } from "../vm/runtime.js";
+
+const traverse: typeof _traverse = (_traverse as any).default ?? _traverse;
+const generate: typeof _generate = (_generate as any).default ?? _generate;
+
+export type Level = "A" | "D" | "E";
+
+export interface ObfOptions {
+  vmFns?: string[]; // kernel function names to virtualize (D, E)
+  dataExports?: string[]; // const export names to data-virtualize (E only)
+}
+
+export interface ObfResult {
+  code: string;
+  log: string[];
+}
+
+function serializeConst(v: unknown): string {
+  if (typeof v === "number") {
+    if (Number.isNaN(v)) return "NaN";
+    if (v === Infinity) return "Infinity";
+    if (v === -Infinity) return "-Infinity";
+    return String(v);
+  }
+  if (typeof v === "string") return JSON.stringify(v);
+  if (typeof v === "boolean") return String(v);
+  if (v === null) return "null";
+  throw new Error("unexpected const kind: " + String(v));
+}
+
+function parseExpr(src: string): t.Expression {
+  const ast = parse("(" + src + ")");
+  return (ast.program.body[0] as t.ExpressionStatement).expression;
+}
+
+function vmCall(bc: number[], consts: unknown[], caps: string[], paramNames: string[]): string {
+  const K = "[" + consts.map(serializeConst).join(",") + "]";
+  return `__vm0(${JSON.stringify(bc)},${K},[${caps.join(",")}],[${paramNames.join(",")}])`;
+}
+
+export function obfuscate(src: string, level: Level, opts: ObfOptions = {}): ObfResult {
+  const log: string[] = [];
+  const ast = parse(src, { sourceType: "module" });
+  const vmFns = level === "A" ? [] : opts.vmFns ?? [];
+  const dataExports = level === "E" ? opts.dataExports ?? [] : [];
+  let used = false;
+
+  traverse(ast, {
+    FunctionDeclaration(path) {
+      const name = path.node.id?.name;
+      if (!name || !vmFns.includes(name)) return;
+      const params = path.node.params.map((p) => (t.isIdentifier(p) ? p.name : null));
+      if (params.some((p) => p === null)) {
+        log.push(`fallback ${name}: non-simple param`);
+        return;
+      }
+      try {
+        const prog = compileFunction(path.node);
+        const call = vmCall(prog.bc, prog.consts, prog.caps, params as string[]);
+        path.node.body = t.blockStatement([t.returnStatement(parseExpr(call))]);
+        used = true;
+        log.push(`vm ${name} (bc=${prog.bc.length}, consts=${prog.consts.length}, caps=[${prog.caps.join(",")}])`);
+      } catch (e) {
+        if (e instanceof CompileError) log.push(`fallback ${name}: ${e.message}`);
+        else throw e;
+      }
+    },
+    VariableDeclarator(path) {
+      const id = path.node.id;
+      if (!t.isIdentifier(id) || !dataExports.includes(id.name) || !path.node.init) return;
+      const builder = t.functionExpression(null, [], t.blockStatement([t.returnStatement(path.node.init as t.Expression)]));
+      try {
+        const prog = compileFunction(builder);
+        path.node.init = parseExpr(vmCall(prog.bc, prog.consts, prog.caps, []));
+        used = true;
+        log.push(`data ${id.name} (bc=${prog.bc.length}, consts=${prog.consts.length})`);
+      } catch (e) {
+        if (e instanceof CompileError) log.push(`fallback data ${id.name}: ${e.message}`);
+        else throw e;
+      }
+    },
+  });
+
+  const body = generate(ast, { comments: false, compact: false }).code;
+  const code = used ? emitRuntimeSource("__vm0") + "\n\n" + body + "\n" : body + "\n";
+  return { code, log };
+}
