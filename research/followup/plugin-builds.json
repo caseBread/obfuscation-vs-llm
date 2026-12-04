@@ -1,0 +1,92 @@
+[
+  {
+    "game": "10block",
+    "level": "A",
+    "sha256": "d89da9b4032941af94a3fca1dd950f7d62e87d1404e6956b6aa4cbef053fa1bc",
+    "emitted": "original"
+  },
+  {
+    "game": "10block",
+    "level": "B",
+    "sha256": "a374281ee653e04e53b16a9d56a7b7dc07c40980ff91d77dc848f93161b1b392",
+    "emitted": "transformed"
+  },
+  {
+    "game": "10block",
+    "level": "C",
+    "sha256": "fcf33162fe629e7e15e5a70ac67101b0d71ae90f1041cfff93c6c90ce25296e2",
+    "emitted": "transformed"
+  },
+  {
+    "game": "10block",
+    "level": "D",
+    "sha256": "18b86b4780b93cae61a07eada8922e21030003e46cc1e40706462aac32fccd39",
+    "emitted": "transformed"
+  },
+  {
+    "game": "10block",
+    "level": "E",
+    "sha256": "501c6511f1757df8ba62a83313f7f6bfc5e732ed0a210f08ca4a9b518ecae689",
+    "emitted": "transformed"
+  },
+  {
+    "game": "sokoban",
+    "level": "A",
+    "sha256": "ca2ae89b28eff1ac47f585bca917077ab6203660772152f8120dfc2da817492d",
+    "emitted": "original"
+  },
+  {
+    "game": "sokoban",
+    "level": "B",
+    "sha256": "5eceb87aff547f2bb4702364e95f25809ddb05676e80eced19f3ad8a625c64be",
+    "emitted": "transformed"
+  },
+  {
+    "game": "sokoban",
+    "level": "C",
+    "sha256": "78ee69224f74c392653fe3091ae788f80540ce9455ddf8a13ba9684ddd10d107",
+    "emitted": "transformed"
+  },
+  {
+    "game": "sokoban",
+    "level": "D",
+    "sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+    "emitted": "transformed"
+  },
+  {
+    "game": "sokoban",
+    "level": "E",
+    "sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+    "emitted": "transformed"
+  },
+  {
+    "game": "gomoku",
+    "level": "A",
+    "sha256": "1016b8c857f17b7e83050ace721e5b7e057852ac81a9a67794031668d241b803",
+    "emitted": "original"
+  },
+  {
+    "game": "gomoku",
+    "level": "B",
+    "sha256": "cba7b6690eb6f300de2913185b3cab301bca0792e646718e823f24216fc245ee",
+    "emitted": "transformed"
+  },
+  {
+    "game": "gomoku",
+    "level": "C",
+    "sha256": "53f7199d62ee5a9368110923d91680e27f3207caafa6b6adbb2bee746c97e580",
+    "emitted": "transformed"
+  },
+  {
+    "game": "gomoku",
+    "level": "D",
+    "sha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+    "emitted": "transformed"
+  },
+  {
+    "game": "gomoku",
+    "level": "E",
+    "sha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+    "emitted": "transformed"
+  }
+]

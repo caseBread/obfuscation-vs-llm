@@ -150,3 +150,18 @@ HTML의 AI 복원 비용 표는 원 보고서 실행 6회의 중앙값을 재계
 유한 fuzz는 검사한 입력에 대한 관측 결과를 제공한다. 모든 입력의 동등성이나 AI 복원 비용 상승을 증명하지 않는다. 외부 I/O, DOM, 타이머, 변경된 내장 객체, 함수 소스 문자열·스택 위치에 의존하는 프로그램은 검증 범위가 제한된다. 검증기의 Node VM은 신뢰하지 않는 코드를 실행하기 위한 보안 경계로 사용할 수 없다.
 
 벤치마크는 같은 샘플의 비압축 Rollup ESM 크기와 gzip 크기를 기록한다. 각 레벨에서 3회 예열 후 50,000회씩 두 함수를 호출하는 배치를 9회 측정해 중앙값과 A 대비 배수를 낸다. 초기화 시간은 같은 번들의 CJS 출력으로 별도 측정하며 디스크 I/O와 파싱 시간을 제외한다. 이 수치는 로컬 실행 오버헤드다. AI 토큰·요청 수·과금액은 별도로 측정해야 한다.
+
+### 12월 4일 추가 복원 실험
+
+[실행별 비용과 정확도 보고서](research/followup/report.html) · [채점 원자료](research/followup/results.json) · [실제 Rollup 빌드 대조](research/followup/plugin-builds.json)
+
+10Block의 B/D/E를 각각 5회, Sokoban과 Gomoku의 B/D/E를 각각 3회까지 확장했다. 각 게임의 A/C 1회를 포함해 총 39회다. 기존 제출물을 다시 채점하고 HTML을 생성하려면 저장소 루트에서 다음을 실행한다.
+
+```sh
+npm run build
+node research/followup/check-plugin.cjs
+node research/luna/grade.cjs --followup
+python3 research/followup/report.py
+```
+
+추가 12회 모델 실행 스케줄은 [repeat.py](research/followup/repeat.py)에 있다. 기존 REA 실행기와 동일한 환경에서 REA_BIN_DIR를 지정해 실행한다. 완료된 실행은 그대로 사용한다.

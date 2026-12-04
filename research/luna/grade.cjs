@@ -6,7 +6,8 @@ const { isDeepStrictEqual } = require('node:util')
 const { createHash } = require('node:crypto')
 const cases = require('./scenarios.cjs')
 const bundles = path.resolve(__dirname, '../results')
-const resultDir = process.argv.includes('--rea') ? path.resolve(__dirname, '../rea') : __dirname
+const followup = process.argv.includes('--followup')
+const resultDir = followup || process.argv.includes('--rea') ? path.resolve(__dirname, '../rea') : __dirname
 const runs = path.join(resultDir, 'runs')
 const sha = (v) => createHash('sha256').update(v).digest('hex')
 function evaluate(source, game) {
@@ -62,10 +63,14 @@ for (const game of Object.keys(cases)) {
     bundleChecks.push({ game, level, passed, total: cases[game].length })
   }
 }
+function repetitions(game, level) {
+  if (followup && 'BDE'.includes(level)) return game === '10block' ? 5 : 3
+  return 'DE'.includes(level) ? 3 : 1
+}
 const rows = []
 for (const game of Object.keys(cases))
   for (const level of 'ABCDE')
-    for (let repeat = 1; repeat <= ('DE'.includes(level) ? 3 : 1); repeat++) {
+    for (let repeat = 1; repeat <= repetitions(game, level); repeat++) {
       const name = [game, level, repeat].join('-'),
         dir = path.join(runs, name)
       const metaFile = path.join(dir, 'metadata.json')
@@ -112,7 +117,7 @@ const result = {
   rows
 }
 if (!process.argv.includes('--partial'))
-  fs.writeFileSync(path.join(resultDir, 'results.json'), JSON.stringify(result, null, 2) + '\n')
+  fs.writeFileSync(path.join(followup ? path.resolve(__dirname, '../followup') : resultDir, 'results.json'), JSON.stringify(result, null, 2) + '\n')
 console.log(
   JSON.stringify({
     scenarios: result.scenarioCounts,

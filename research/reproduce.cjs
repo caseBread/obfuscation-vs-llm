@@ -219,7 +219,8 @@ async function main() {
     )
   )
 }
-main().catch((e) => {
+module.exports = { cases }
+if (require.main === module) main().catch((e) => {
   console.error(e)
   process.exitCode = 1
 })

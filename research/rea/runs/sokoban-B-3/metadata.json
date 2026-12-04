@@ -1,0 +1,21 @@
+{
+  "game": "sokoban",
+  "level": "B",
+  "repeat": 3,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "low",
+  "status": "completed",
+  "inputSha256": "5eceb87aff547f2bb4702364e95f25809ddb05676e80eced19f3ad8a625c64be",
+  "answerSha256": "122df4af4207bd4cf9202f41673c91c4910e51c8a0fedcc532c645d38ba29432",
+  "promptSha256": "2813c46ee5cd4cc67c3c62888f9dcc79ef2efbec966d80fc8486817f3c8e56f1",
+  "elapsedSeconds": 14.258,
+  "usage": {
+    "input_tokens": 54506,
+    "cached_input_tokens": 40192,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 283,
+    "reasoning_output_tokens": 0
+  },
+  "reaCalls": 1,
+  "verifiedAnalyses": 1
+}
