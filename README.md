@@ -153,7 +153,7 @@ HTML의 AI 복원 비용 표는 원 보고서 실행 6회의 중앙값을 재계
 
 ### 12월 4일 추가 복원 실험
 
-[실행별 비용과 정확도 보고서](research/followup/report.html) · [채점 원자료](research/followup/results.json) · [실제 Rollup 빌드 대조](research/followup/plugin-builds.json)
+[Three.js 발표 자료](research/followup/presentation.html) · [실행별 비용과 정확도 보고서](research/followup/report.html) · [채점 원자료](research/followup/results.json) · [실제 Rollup 빌드 대조](research/followup/plugin-builds.json)
 
 10Block의 B/D/E를 각각 5회, Sokoban과 Gomoku의 B/D/E를 각각 3회까지 확장했다. 각 게임의 A/C 1회를 포함해 총 39회다. 기존 제출물을 다시 채점하고 HTML을 생성하려면 저장소 루트에서 다음을 실행한다.
 
