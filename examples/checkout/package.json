@@ -1,0 +1,17 @@
+{
+  "name": "obfuscate-checkout-example",
+  "private": true,
+  "scripts": {
+    "build:vite": "vite build",
+    "build:next": "next build --webpack"
+  },
+  "dependencies": {
+    "next": "16.2.7",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.6",
+    "vite-plugin-obfuscate-vm": "file:../../vite-plugin-obfuscate-vm-0.1.0.tgz"
+  }
+}

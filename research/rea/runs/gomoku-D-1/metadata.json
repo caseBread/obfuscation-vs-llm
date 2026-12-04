@@ -1,0 +1,21 @@
+{
+  "game": "gomoku",
+  "level": "D",
+  "repeat": 1,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "low",
+  "status": "completed",
+  "inputSha256": "d45d3c4751ff1ec6e033a0fdb856ba26a9addb81bfe786cef5b02c58d8740101",
+  "answerSha256": "464700617be0b08c54373621ad7fc58907d20368e32b73e9bc135dde58fb31f1",
+  "promptSha256": "349c054390ae5546828a2d29024062ab557d031ede6d5891c7719de71abf4f26",
+  "elapsedSeconds": 18.958,
+  "usage": {
+    "input_tokens": 79101,
+    "cached_input_tokens": 68224,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 583,
+    "reasoning_output_tokens": 0
+  },
+  "reaCalls": 1,
+  "verifiedAnalyses": 1
+}

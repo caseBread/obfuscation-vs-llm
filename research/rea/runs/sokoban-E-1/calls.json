@@ -1,0 +1,921 @@
+[
+  {
+    "id": "item_1",
+    "type": "mcp_tool_call",
+    "server": "rea",
+    "tool": "analyze_javascript_application",
+    "arguments": {
+      "input_path": "/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app",
+      "source_paths": [
+        "bundle.mjs"
+      ],
+      "detail": "summary"
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"evidence_id\":\"ev_f4a199576ce52f5dd9db2549296487eafcc96de0651532d1de61102657fb78b8\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"file\",\"sha256\":\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\",\"selection\":null,\"format\":\"directory\",\"architecture\":null},\"name\":\"app\",\"local_path\":\"/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app\"},\"provider\":{\"id\":\"rea-analysis-view\",\"name\":\"REA analysis view projection\",\"version\":\"1\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis-view\",\"operation\":\"inspect_analysis_view\",\"parameters\":{\"parent_evidence_id\":\"ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963\",\"view\":{\"kind\":\"summary\"}},\"raw_result\":null,\"normalized_result\":{\"kind\":\"summary\",\"view\":{\"kind\":\"summary\"},\"parent_evidence_id\":\"ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963\",\"parent_digest\":\"f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963\",\"view_digest\":\"505e1f7a7f7479e7a982fa2dd81cc6693bcdbed5cc5b4ca25c9c870455f63f69\",\"artifact\":{\"path\":\"/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app\",\"sha256\":\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\"},\"coverage\":{\"status\":\"complete-within-view\",\"examined\":2,\"total\":2,\"next_offset\":null,\"exhausted\":true},\"limitations\":[\"Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.\",\"Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.\",\"Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.\",\"CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.\",\"Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.\",\"Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.\",\"Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.\",\"Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.\",\"JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.\",\"Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.\",\"Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.\",\"Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.\",\"Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.\",\"Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.\",\"Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.\",\"The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.\",\"Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.\",\"Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.\"],\"unknowns\":[\"1 application graph unknowns remain in the parent Evidence.\",\"253 semantic graph unknowns remain in the parent Evidence.\",\"Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.\",\"Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.\",\"Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.\",\"CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.\",\"Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.\",\"Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.\",\"Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.\",\"Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.\",\"JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.\",\"Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.\",\"Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.\",\"Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.\",\"Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.\",\"Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.\",\"Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.\",\"The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.\",\"Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.\",\"Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.\",\"graph.coverage.status is partial\",\"semantic_graph.coverage.status is unknown\"],\"summary\":{\"input_path\":\"/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app\",\"format\":\"directory\",\"root_artifact_sha256\":\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\",\"source_selection\":{\"requested_paths\":[\"bundle.mjs\"],\"unselected_files\":1},\"statistics\":{\"relevant_files\":2,\"nested_asar_containers\":0,\"text_bytes_read\":5989,\"invalid_utf8_files\":0,\"parsed_javascript_files\":1,\"skipped_javascript_files\":0,\"visited_ast_nodes\":826,\"findings\":1,\"modules\":0,\"parse_failures\":0},\"electron\":{\"browser_windows\":0,\"explicit_web_preferences\":0,\"preload_entrypoints\":0,\"context_bridge_apis\":0,\"exposed_api_members\":0,\"ipc\":{\"operations\":0,\"literal_channels\":0,\"dynamic_channel_operations\":0,\"renderer_transmissions\":0,\"renderer_listeners\":0,\"main_handlers\":0,\"paired_renderer_transmissions\":0,\"ambiguous_renderer_transmissions\":0,\"unpaired_literal_renderer_transmissions\":0},\"sender_validation_observations\":0,\"utility_processes\":0,\"resolved_utility_entrypoints\":0,\"native_addon_bindings\":0,\"resolved_native_addon_bindings\":0,\"protocol_registrations\":0,\"v8_cached_data_compilations\":0},\"coverage\":{\"static_sources\":{\"sources\":1,\"unmeasured_sources\":0,\"syntax\":{\"complete\":1,\"recovered\":0,\"failed\":0,\"not-examined\":0},\"semantics\":{\"unknown_sources\":0,\"unexamined_sources\":0},\"examination\":{\"complete\":1,\"limited\":0,\"not-examined\":0},\"electron_applicability\":{\"observed\":0,\"unknown\":1}},\"application\":{\"status\":\"partial\",\"truncated\":false,\"omitted_count\":null,\"limits\":[]},\"semantic\":{\"status\":\"unknown\",\"truncated\":false,\"omitted_nodes\":0,\"omitted_relations\":0,\"limits\":[],\"families\":[{\"family\":\"boundary\",\"status\":\"partial\",\"retained_relations\":0,\"omitted_relations\":0,\"unknown_count\":0},{\"family\":\"call-flow\",\"status\":\"partial\",\"retained_relations\":6,\"omitted_relations\":0,\"unknown_count\":63},{\"family\":\"child-process\",\"status\":\"partial\",\"retained_relations\":0,\"omitted_relations\":0,\"unknown_count\":0},{\"family\":\"closure\",\"status\":\"partial\",\"retained_relations\":1,\"omitted_relations\":0,\"unknown_count\":0},{\"family\":\"configuration\",\"status\":\"partial\",\"retained_relations\":0,\"omitted_relations\":0,\"unknown_count\":0},{\"family\":\"data-flow\",\"status\":\"partial\",\"retained_relations\":347,\"omitted_relations\":0,\"unknown_count\":82},{\"family\":\"event\",\"status\":\"partial\",\"retained_relations\":0,\"omitted_relations\":0,\"unknown_count\":0},{\"family\":\"object-flow\",\"status\":\"partial\",\"retained_relations\":62,\"omitted_relations\":0,\"unknown_count\":108},{\"family\":\"promise-ownership\",\"status\":\"partial\",\"retained_relations\":0,\"omitted_relations\":0,\"unknown_count\":0},{\"family\":\"request\",\"status\":\"partial\",\"retained_relations\":0,\"omitted_relations\":0,\"unknown_count\":0},{\"family\":\"resource-lifecycle\",\"status\":\"partial\",\"retained_relations\":0,\"omitted_relations\":0,\"unknown_count\":0},{\"family\":\"timer\",\"status\":\"partial\",\"retained_relations\":0,\"omitted_relations\":0,\"unknown_count\":0}]},\"application_unknowns\":1,\"semantic_unknowns\":253},\"limitation_count\":18},\"parent_operation\":\"analyze_javascript_application\"},\"confidence\":\"derived\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.\",\"Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.\",\"Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.\",\"CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.\",\"Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.\",\"Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.\",\"Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.\",\"Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.\",\"JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.\",\"Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.\",\"Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.\",\"Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.\",\"Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.\",\"Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.\",\"Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.\",\"The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.\",\"Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.\",\"Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.\"],\"relationship_coverage\":null,\"locations\":[{\"kind\":\"artifact-path\",\"path\":\"/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app\"}],\"evidence_links\":[\"ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963\"]}"
+        }
+      ],
+      "_meta": {
+        "provenance": {
+          "untrusted_content": true,
+          "source": "analysis_target"
+        }
+      },
+      "structured_content": {
+        "evidence_id": "ev_f4a199576ce52f5dd9db2549296487eafcc96de0651532d1de61102657fb78b8",
+        "evidence_format": 2,
+        "subject": {
+          "identity": {
+            "kind": "file",
+            "sha256": "44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97",
+            "selection": null,
+            "format": "directory",
+            "architecture": null
+          },
+          "name": "app",
+          "local_path": "/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app"
+        },
+        "provider": {
+          "id": "rea-analysis-view",
+          "name": "REA analysis view projection",
+          "version": "1"
+        },
+        "analysis_profile": null,
+        "predicate_type": "rea.analysis-view",
+        "operation": "inspect_analysis_view",
+        "parameters": {
+          "parent_evidence_id": "ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963",
+          "view": {
+            "kind": "summary"
+          }
+        },
+        "raw_result": null,
+        "normalized_result": {
+          "kind": "summary",
+          "view": {
+            "kind": "summary"
+          },
+          "parent_evidence_id": "ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963",
+          "parent_digest": "f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963",
+          "view_digest": "505e1f7a7f7479e7a982fa2dd81cc6693bcdbed5cc5b4ca25c9c870455f63f69",
+          "artifact": {
+            "path": "/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app",
+            "sha256": "44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97"
+          },
+          "coverage": {
+            "status": "complete-within-view",
+            "examined": 2,
+            "total": 2,
+            "next_offset": null,
+            "exhausted": true
+          },
+          "limitations": [
+            "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+            "Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+            "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+            "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+            "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+            "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+            "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+            "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+            "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+            "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+            "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+            "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+            "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+            "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+            "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+            "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+            "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+            "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+          ],
+          "unknowns": [
+            "1 application graph unknowns remain in the parent Evidence.",
+            "253 semantic graph unknowns remain in the parent Evidence.",
+            "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+            "Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+            "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+            "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+            "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+            "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+            "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+            "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+            "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+            "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+            "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+            "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+            "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+            "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+            "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+            "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+            "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+            "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+            "graph.coverage.status is partial",
+            "semantic_graph.coverage.status is unknown"
+          ],
+          "summary": {
+            "input_path": "/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app",
+            "format": "directory",
+            "root_artifact_sha256": "44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97",
+            "source_selection": {
+              "requested_paths": [
+                "bundle.mjs"
+              ],
+              "unselected_files": 1
+            },
+            "statistics": {
+              "relevant_files": 2,
+              "nested_asar_containers": 0,
+              "text_bytes_read": 5989,
+              "invalid_utf8_files": 0,
+              "parsed_javascript_files": 1,
+              "skipped_javascript_files": 0,
+              "visited_ast_nodes": 826,
+              "findings": 1,
+              "modules": 0,
+              "parse_failures": 0
+            },
+            "electron": {
+              "browser_windows": 0,
+              "explicit_web_preferences": 0,
+              "preload_entrypoints": 0,
+              "context_bridge_apis": 0,
+              "exposed_api_members": 0,
+              "ipc": {
+                "operations": 0,
+                "literal_channels": 0,
+                "dynamic_channel_operations": 0,
+                "renderer_transmissions": 0,
+                "renderer_listeners": 0,
+                "main_handlers": 0,
+                "paired_renderer_transmissions": 0,
+                "ambiguous_renderer_transmissions": 0,
+                "unpaired_literal_renderer_transmissions": 0
+              },
+              "sender_validation_observations": 0,
+              "utility_processes": 0,
+              "resolved_utility_entrypoints": 0,
+              "native_addon_bindings": 0,
+              "resolved_native_addon_bindings": 0,
+              "protocol_registrations": 0,
+              "v8_cached_data_compilations": 0
+            },
+            "coverage": {
+              "static_sources": {
+                "sources": 1,
+                "unmeasured_sources": 0,
+                "syntax": {
+                  "complete": 1,
+                  "recovered": 0,
+                  "failed": 0,
+                  "not-examined": 0
+                },
+                "semantics": {
+                  "unknown_sources": 0,
+                  "unexamined_sources": 0
+                },
+                "examination": {
+                  "complete": 1,
+                  "limited": 0,
+                  "not-examined": 0
+                },
+                "electron_applicability": {
+                  "observed": 0,
+                  "unknown": 1
+                }
+              },
+              "application": {
+                "status": "partial",
+                "truncated": false,
+                "omitted_count": null,
+                "limits": []
+              },
+              "semantic": {
+                "status": "unknown",
+                "truncated": false,
+                "omitted_nodes": 0,
+                "omitted_relations": 0,
+                "limits": [],
+                "families": [
+                  {
+                    "family": "boundary",
+                    "status": "partial",
+                    "retained_relations": 0,
+                    "omitted_relations": 0,
+                    "unknown_count": 0
+                  },
+                  {
+                    "family": "call-flow",
+                    "status": "partial",
+                    "retained_relations": 6,
+                    "omitted_relations": 0,
+                    "unknown_count": 63
+                  },
+                  {
+                    "family": "child-process",
+                    "status": "partial",
+                    "retained_relations": 0,
+                    "omitted_relations": 0,
+                    "unknown_count": 0
+                  },
+                  {
+                    "family": "closure",
+                    "status": "partial",
+                    "retained_relations": 1,
+                    "omitted_relations": 0,
+                    "unknown_count": 0
+                  },
+                  {
+                    "family": "configuration",
+                    "status": "partial",
+                    "retained_relations": 0,
+                    "omitted_relations": 0,
+                    "unknown_count": 0
+                  },
+                  {
+                    "family": "data-flow",
+                    "status": "partial",
+                    "retained_relations": 347,
+                    "omitted_relations": 0,
+                    "unknown_count": 82
+                  },
+                  {
+                    "family": "event",
+                    "status": "partial",
+                    "retained_relations": 0,
+                    "omitted_relations": 0,
+                    "unknown_count": 0
+                  },
+                  {
+                    "family": "object-flow",
+                    "status": "partial",
+                    "retained_relations": 62,
+                    "omitted_relations": 0,
+                    "unknown_count": 108
+                  },
+                  {
+                    "family": "promise-ownership",
+                    "status": "partial",
+                    "retained_relations": 0,
+                    "omitted_relations": 0,
+                    "unknown_count": 0
+                  },
+                  {
+                    "family": "request",
+                    "status": "partial",
+                    "retained_relations": 0,
+                    "omitted_relations": 0,
+                    "unknown_count": 0
+                  },
+                  {
+                    "family": "resource-lifecycle",
+                    "status": "partial",
+                    "retained_relations": 0,
+                    "omitted_relations": 0,
+                    "unknown_count": 0
+                  },
+                  {
+                    "family": "timer",
+                    "status": "partial",
+                    "retained_relations": 0,
+                    "omitted_relations": 0,
+                    "unknown_count": 0
+                  }
+                ]
+              },
+              "application_unknowns": 1,
+              "semantic_unknowns": 253
+            },
+            "limitation_count": 18
+          },
+          "parent_operation": "analyze_javascript_application"
+        },
+        "confidence": "derived",
+        "authority": "shipped-artifact",
+        "environment": null,
+        "limitations": [
+          "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+          "Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+          "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+          "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+          "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+          "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+          "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+          "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+          "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+          "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+          "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+          "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+          "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+          "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+          "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+          "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+          "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+          "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+        ],
+        "relationship_coverage": null,
+        "locations": [
+          {
+            "kind": "artifact-path",
+            "path": "/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app"
+          }
+        ],
+        "evidence_links": [
+          "ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963"
+        ]
+      }
+    },
+    "error": null,
+    "status": "completed"
+  },
+  {
+    "id": "item_2",
+    "type": "mcp_tool_call",
+    "server": "rea",
+    "tool": "inspect_analysis_view",
+    "arguments": {
+      "source": {
+        "kind": "retained-evidence",
+        "evidence_id": "ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963"
+      },
+      "view": {
+        "kind": "javascript-facts",
+        "collection": "facts",
+        "offset": 0,
+        "limit": 64
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"error\":{\"code\":\"invalid_request\",\"category\":\"invalid_input\",\"message\":\"Analysis input is invalid. Check the arguments and try again.\",\"retryable\":false,\"remediation\":{\"action\":\"Read the declared input schema or CLI usage for inspect_analysis_view; if using MCP and the catalog may be stale, call tools/list. Correct the listed fields, then retry. Do not repeat the unchanged call.\"},\"recovery\":{\"kind\":\"inspect_input_contract\",\"operation\":\"inspect_analysis_view\"},\"details\":{\"operation\":\"inspect_analysis_view\",\"issues\":[{\"path\":[\"view\",\"property_keys\"],\"reason\":\"missing_argument\",\"expected\":\"array\"},{\"path\":[\"view\",\"collection\"],\"reason\":\"unknown_argument\"}]}}}"
+        }
+      ],
+      "_meta": {
+        "provenance": {
+          "untrusted_content": true,
+          "source": "analysis_target"
+        }
+      },
+      "structured_content": null
+    },
+    "error": null,
+    "status": "failed"
+  },
+  {
+    "id": "item_3",
+    "type": "mcp_tool_call",
+    "server": "rea",
+    "tool": "inspect_analysis_view",
+    "arguments": {
+      "source": {
+        "kind": "retained-evidence",
+        "evidence_id": "ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963"
+      },
+      "view": {
+        "kind": "javascript-facts",
+        "property_keys": []
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"evidence_id\":\"ev_8db27798305c32e34b17a1f05142f252ecf4c6b4cd6ad497e1624c676964753d\",\"evidence_format\":2,\"subject\":{\"identity\":{\"kind\":\"file\",\"sha256\":\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\",\"selection\":null,\"format\":\"directory\",\"architecture\":null},\"name\":\"app\",\"local_path\":\"/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app\"},\"provider\":{\"id\":\"rea-analysis-view\",\"name\":\"REA analysis view projection\",\"version\":\"1\"},\"analysis_profile\":null,\"predicate_type\":\"rea.analysis-view\",\"operation\":\"inspect_analysis_view\",\"parameters\":{\"parent_evidence_id\":\"ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963\",\"view\":{\"kind\":\"javascript-facts\",\"where\":{},\"property_keys\":[],\"include_available_property_keys\":false,\"offset\":0,\"limit\":64}},\"raw_result\":null,\"normalized_result\":{\"parent_evidence_id\":\"ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963\",\"parent_digest\":\"f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963\",\"view_digest\":\"676cd5278fca72f5c8b444912d0ffe6850e4bffa5428024195e73a1d73e65803\",\"artifact\":{\"path\":\"/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app\",\"sha256\":\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\"},\"coverage\":{\"status\":\"page\",\"examined\":7,\"total\":7,\"next_offset\":null,\"exhausted\":true},\"limitations\":[\"Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.\",\"Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.\",\"Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.\",\"CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.\",\"Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.\",\"Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.\",\"Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.\",\"Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.\",\"JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.\",\"Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.\",\"Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.\",\"Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.\",\"Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.\",\"Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.\",\"Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.\",\"The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.\",\"Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.\",\"Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.\"],\"unknowns\":[\"1 application graph unknowns remain in the parent Evidence.\",\"253 semantic graph unknowns remain in the parent Evidence.\",\"Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.\",\"Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.\",\"Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.\",\"CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.\",\"Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.\",\"Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.\",\"Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.\",\"Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.\",\"JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.\",\"Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.\",\"Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.\",\"Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.\",\"Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.\",\"Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.\",\"Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.\",\"The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.\",\"Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.\",\"Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.\",\"graph.coverage.status is partial\",\"semantic_graph.coverage.status is unknown\"],\"parent_operation\":\"analyze_javascript_application\",\"kind\":\"javascript-facts\",\"view\":{\"kind\":\"javascript-facts\",\"where\":{},\"property_keys\":[],\"include_available_property_keys\":false,\"offset\":0,\"limit\":64},\"rows\":[{\"node_id\":\"jag_node_0579b7be66ff6d00aead487093d3ba8d72834d463f928578ee5cdbea112cc90e\",\"kind\":\"javascript-asset\",\"identity\":{\"strategy\":\"content-digest\",\"stability\":\"global-exact\",\"sha256\":\"759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\"},\"observation_id\":\"jag_observation_05a08ec16b98ac30f43d4b49ca4600bc606af105c83df6390efaf66a3c1d6559\",\"source_map_reference\":null,\"properties\":{},\"evidence\":{\"authority\":\"artifact-bytes\",\"state\":\"observed\",\"confidence\":\"exact\",\"artifact\":{\"available\":true,\"artifact_id\":\"art_759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\",\"sha256\":\"759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\"},\"location\":{\"available\":true,\"value\":{\"kind\":\"artifact-path\",\"path\":\"bundle.mjs\"}},\"extractor\":{\"name\":\"rea-javascript-artifact-reconstruction\",\"version\":\"1\",\"operation\":\"inventory-relevant-file\",\"executable_sha256\":null},\"coverage\":{\"status\":\"complete\",\"truncated\":false,\"omitted_count\":0,\"limits\":[]},\"limitations\":[],\"evidence_ids\":[]}},{\"node_id\":\"jag_node_27d8f8eab006531e4d6d142164e07c8c834fdee5fc2a873e4ea0af554611c28b\",\"kind\":\"artifact\",\"identity\":{\"strategy\":\"content-digest\",\"stability\":\"global-exact\",\"sha256\":\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\"},\"observation_id\":\"jag_observation_5fc4b246cb94697e369c2205a11044c30068ba01088c7ea84c42e2d7ea2ad5cf\",\"source_map_reference\":null,\"properties\":{},\"evidence\":{\"authority\":\"artifact-bytes\",\"state\":\"observed\",\"confidence\":\"exact\",\"artifact\":{\"available\":true,\"artifact_id\":\"art_44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\",\"sha256\":\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\"},\"location\":{\"available\":true,\"value\":{\"kind\":\"artifact-path\",\"path\":\"artifact-root\"}},\"extractor\":{\"name\":\"rea-javascript-artifact-reconstruction\",\"version\":\"1\",\"operation\":\"inventory-root\",\"executable_sha256\":null},\"coverage\":{\"status\":\"complete\",\"truncated\":false,\"omitted_count\":0,\"limits\":[]},\"limitations\":[\"artifact-root is a path-independent alias; the application result retains the canonical local input path.\"],\"evidence_ids\":[]}},{\"node_id\":\"jag_node_2d1550735da256b5844c952f15f9ac01eac309a069e6992fc6c722d9fdf2e10d\",\"kind\":\"javascript-module\",\"identity\":{\"strategy\":\"artifact-local-key\",\"stability\":\"artifact-version\",\"artifact_sha256\":\"759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\",\"namespace\":\"module-export\",\"key\":\"[\\\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\\\",\\\"bundle.mjs\\\",\\\"move\\\"]\"},\"observation_id\":\"jag_observation_b6236b2c3df9223195e2e6f0472940d69343bfef20fe89a05e36b690964582f0\",\"source_map_reference\":null,\"properties\":{},\"evidence\":{\"authority\":\"ast-static-analysis\",\"state\":\"observed\",\"confidence\":\"exact\",\"artifact\":{\"available\":true,\"artifact_id\":\"art_759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\",\"sha256\":\"759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\"},\"location\":{\"available\":true,\"value\":{\"start\":{\"line\":180,\"column\":9},\"end\":{\"line\":180,\"column\":13},\"kind\":\"source-range\",\"source\":\"bundle.mjs\"}},\"extractor\":{\"name\":\"rea-javascript-artifact-reconstruction\",\"version\":\"1\",\"operation\":\"recover-module-export\",\"executable_sha256\":null},\"coverage\":{\"status\":\"complete\",\"truncated\":false,\"omitted_count\":0,\"limits\":[]},\"limitations\":[\"Cross-function mutation and dynamic property resolution remain unknown.\",\"Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.\",\"Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.\",\"Return sites include only direct callable returns; nested callable returns remain separate.\",\"Values and aliases were recovered from inert syntax only; no JavaScript was executed.\"],\"evidence_ids\":[]}},{\"node_id\":\"jag_node_2d1550735da256b5844c952f15f9ac01eac309a069e6992fc6c722d9fdf2e10d\",\"kind\":\"javascript-module\",\"identity\":{\"strategy\":\"artifact-local-key\",\"stability\":\"artifact-version\",\"artifact_sha256\":\"759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\",\"namespace\":\"module-export\",\"key\":\"[\\\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\\\",\\\"bundle.mjs\\\",\\\"move\\\"]\"},\"observation_id\":\"jag_observation_f0804b1dc67f51ac171aba54fb553271121b5a01a682c3e02bde422b8fec2103\",\"source_map_reference\":null,\"properties\":{},\"evidence\":{\"authority\":\"static-relationship-inference\",\"state\":\"inferred\",\"confidence\":\"high\",\"artifact\":{\"available\":true,\"artifact_id\":\"art_759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\",\"sha256\":\"759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\"},\"location\":{\"available\":true,\"value\":{\"start\":{\"line\":176,\"column\":0},\"end\":{\"line\":178,\"column\":1},\"kind\":\"source-range\",\"source\":\"bundle.mjs\"}},\"extractor\":{\"name\":\"rea-javascript-artifact-reconstruction\",\"version\":\"1\",\"operation\":\"recover-export-return-shapes\",\"executable_sha256\":null},\"coverage\":{\"status\":\"complete\",\"truncated\":false,\"omitted_count\":0,\"limits\":[]},\"limitations\":[\"Cross-function mutation and dynamic property resolution remain unknown.\",\"Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.\",\"Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.\",\"Return shapes are inferred from inert syntax and do not prove runtime behavior.\",\"Return sites include only direct callable returns; nested callable returns remain separate.\",\"Static syntax does not prove that this relationship executes at runtime.\",\"Values and aliases were recovered from inert syntax only; no JavaScript was executed.\"],\"evidence_ids\":[]}},{\"node_id\":\"jag_node_3d78c4c02b29de3bdf5f2471b2940b2eb823dad4d4929c36ff8bed5425eaca36\",\"kind\":\"artifact\",\"identity\":{\"strategy\":\"content-digest\",\"stability\":\"global-exact\",\"sha256\":\"61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030\"},\"observation_id\":\"jag_observation_fda4262dc2e3717e17c09d2e0e983ca2cc55c90260fc50d33686e640fba049d1\",\"source_map_reference\":null,\"properties\":{},\"evidence\":{\"authority\":\"artifact-bytes\",\"state\":\"observed\",\"confidence\":\"exact\",\"artifact\":{\"available\":true,\"artifact_id\":\"art_61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030\",\"sha256\":\"61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030\"},\"location\":{\"available\":true,\"value\":{\"kind\":\"artifact-path\",\"path\":\"package.json\"}},\"extractor\":{\"name\":\"rea-javascript-artifact-reconstruction\",\"version\":\"1\",\"operation\":\"inventory-relevant-file\",\"executable_sha256\":null},\"coverage\":{\"status\":\"complete\",\"truncated\":false,\"omitted_count\":0,\"limits\":[]},\"limitations\":[],\"evidence_ids\":[]}},{\"node_id\":\"jag_node_738b04f44e12a66c9e6cbce30f13d9a2bd78ea3d24bd6a3d182ab06d6e32de1c\",\"kind\":\"unknown\",\"identity\":{\"strategy\":\"artifact-local-key\",\"stability\":\"artifact-version\",\"artifact_sha256\":\"61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030\",\"namespace\":\"static-parse-scope\",\"key\":\"select-javascript-sources:package.json\"},\"observation_id\":\"jag_observation_d67010bf92b05128289a94d7ca193b1e37bf13f4ce1a2edf4bf1d0debff042f8\",\"source_map_reference\":null,\"properties\":{},\"evidence\":{\"authority\":\"artifact-bytes\",\"state\":\"unavailable\",\"confidence\":\"unknown\",\"artifact\":{\"available\":true,\"artifact_id\":\"art_61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030\",\"sha256\":\"61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030\"},\"location\":{\"available\":true,\"value\":{\"kind\":\"artifact-path\",\"path\":\"package.json\"}},\"extractor\":{\"name\":\"rea-javascript-artifact-reconstruction\",\"version\":\"1\",\"operation\":\"select-javascript-sources\",\"executable_sha256\":null},\"coverage\":{\"status\":\"partial\",\"truncated\":false,\"omitted_count\":null,\"limits\":[]},\"limitations\":[\"Source is outside the caller-selected source_paths; it was inventoried but not analyzed.\"],\"evidence_ids\":[]}},{\"node_id\":\"jag_node_b59a8d3f3a05936c7b2caa0fc150c3ae3081e67ff5f2c6521bfa044af1387aa1\",\"kind\":\"javascript-module\",\"identity\":{\"strategy\":\"artifact-local-key\",\"stability\":\"artifact-version\",\"artifact_sha256\":\"759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\",\"namespace\":\"source-module\",\"key\":\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97:bundle.mjs\"},\"observation_id\":\"jag_observation_5205e7d65e107834d1c4fbc8dcb224eee8d76f4b6f27db521470ffa85ad00f93\",\"source_map_reference\":null,\"properties\":{},\"evidence\":{\"authority\":\"ast-static-analysis\",\"state\":\"observed\",\"confidence\":\"exact\",\"artifact\":{\"available\":true,\"artifact_id\":\"art_759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\",\"sha256\":\"759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6\"},\"location\":{\"available\":true,\"value\":{\"start\":{\"line\":1,\"column\":0},\"end\":{\"line\":181,\"column\":0},\"kind\":\"source-range\",\"source\":\"bundle.mjs\"}},\"extractor\":{\"name\":\"rea-javascript-artifact-reconstruction\",\"version\":\"1\",\"operation\":\"recover-source-module\",\"executable_sha256\":null},\"coverage\":{\"status\":\"complete\",\"truncated\":false,\"omitted_count\":0,\"limits\":[]},\"limitations\":[\"Cross-function mutation and dynamic property resolution remain unknown.\",\"Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.\",\"Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.\",\"Return sites include only direct callable returns; nested callable returns remain separate.\",\"Values and aliases were recovered from inert syntax only; no JavaScript was executed.\"],\"evidence_ids\":[]}}],\"source_coverage\":{\"source_selection\":{\"requested_paths\":[\"bundle.mjs\"],\"unselected_files\":1},\"application\":{\"status\":\"partial\",\"truncated\":false,\"omitted_count\":null,\"limits\":[]},\"semantic\":{\"status\":\"unknown\",\"truncated\":false,\"omitted_nodes\":0,\"omitted_relations\":0,\"limits\":[]},\"application_unknown_count\":1,\"semantic_unknown_count\":253}},\"confidence\":\"derived\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.\",\"Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.\",\"Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.\",\"CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.\",\"Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.\",\"Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.\",\"Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.\",\"Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.\",\"JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.\",\"Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.\",\"Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.\",\"Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.\",\"Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.\",\"Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.\",\"Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.\",\"The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.\",\"Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.\",\"Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.\"],\"relationship_coverage\":null,\"locations\":[{\"kind\":\"artifact-path\",\"path\":\"/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app\"}],\"evidence_links\":[\"ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963\"]}"
+        }
+      ],
+      "_meta": {
+        "provenance": {
+          "untrusted_content": true,
+          "source": "analysis_target"
+        }
+      },
+      "structured_content": {
+        "evidence_id": "ev_8db27798305c32e34b17a1f05142f252ecf4c6b4cd6ad497e1624c676964753d",
+        "evidence_format": 2,
+        "subject": {
+          "identity": {
+            "kind": "file",
+            "sha256": "44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97",
+            "selection": null,
+            "format": "directory",
+            "architecture": null
+          },
+          "name": "app",
+          "local_path": "/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app"
+        },
+        "provider": {
+          "id": "rea-analysis-view",
+          "name": "REA analysis view projection",
+          "version": "1"
+        },
+        "analysis_profile": null,
+        "predicate_type": "rea.analysis-view",
+        "operation": "inspect_analysis_view",
+        "parameters": {
+          "parent_evidence_id": "ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963",
+          "view": {
+            "kind": "javascript-facts",
+            "where": {},
+            "property_keys": [],
+            "include_available_property_keys": false,
+            "offset": 0,
+            "limit": 64
+          }
+        },
+        "raw_result": null,
+        "normalized_result": {
+          "parent_evidence_id": "ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963",
+          "parent_digest": "f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963",
+          "view_digest": "676cd5278fca72f5c8b444912d0ffe6850e4bffa5428024195e73a1d73e65803",
+          "artifact": {
+            "path": "/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app",
+            "sha256": "44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97"
+          },
+          "coverage": {
+            "status": "page",
+            "examined": 7,
+            "total": 7,
+            "next_offset": null,
+            "exhausted": true
+          },
+          "limitations": [
+            "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+            "Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+            "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+            "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+            "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+            "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+            "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+            "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+            "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+            "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+            "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+            "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+            "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+            "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+            "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+            "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+            "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+            "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+          ],
+          "unknowns": [
+            "1 application graph unknowns remain in the parent Evidence.",
+            "253 semantic graph unknowns remain in the parent Evidence.",
+            "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+            "Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+            "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+            "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+            "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+            "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+            "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+            "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+            "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+            "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+            "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+            "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+            "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+            "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+            "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+            "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+            "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+            "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+            "graph.coverage.status is partial",
+            "semantic_graph.coverage.status is unknown"
+          ],
+          "parent_operation": "analyze_javascript_application",
+          "kind": "javascript-facts",
+          "view": {
+            "kind": "javascript-facts",
+            "where": {},
+            "property_keys": [],
+            "include_available_property_keys": false,
+            "offset": 0,
+            "limit": 64
+          },
+          "rows": [
+            {
+              "node_id": "jag_node_0579b7be66ff6d00aead487093d3ba8d72834d463f928578ee5cdbea112cc90e",
+              "kind": "javascript-asset",
+              "identity": {
+                "strategy": "content-digest",
+                "stability": "global-exact",
+                "sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6"
+              },
+              "observation_id": "jag_observation_05a08ec16b98ac30f43d4b49ca4600bc606af105c83df6390efaf66a3c1d6559",
+              "source_map_reference": null,
+              "properties": {},
+              "evidence": {
+                "authority": "artifact-bytes",
+                "state": "observed",
+                "confidence": "exact",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+                  "sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "kind": "artifact-path",
+                    "path": "bundle.mjs"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "inventory-relevant-file",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [],
+                "evidence_ids": []
+              }
+            },
+            {
+              "node_id": "jag_node_27d8f8eab006531e4d6d142164e07c8c834fdee5fc2a873e4ea0af554611c28b",
+              "kind": "artifact",
+              "identity": {
+                "strategy": "content-digest",
+                "stability": "global-exact",
+                "sha256": "44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97"
+              },
+              "observation_id": "jag_observation_5fc4b246cb94697e369c2205a11044c30068ba01088c7ea84c42e2d7ea2ad5cf",
+              "source_map_reference": null,
+              "properties": {},
+              "evidence": {
+                "authority": "artifact-bytes",
+                "state": "observed",
+                "confidence": "exact",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97",
+                  "sha256": "44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "kind": "artifact-path",
+                    "path": "artifact-root"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "inventory-root",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "artifact-root is a path-independent alias; the application result retains the canonical local input path."
+                ],
+                "evidence_ids": []
+              }
+            },
+            {
+              "node_id": "jag_node_2d1550735da256b5844c952f15f9ac01eac309a069e6992fc6c722d9fdf2e10d",
+              "kind": "javascript-module",
+              "identity": {
+                "strategy": "artifact-local-key",
+                "stability": "artifact-version",
+                "artifact_sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+                "namespace": "module-export",
+                "key": "[\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\",\"bundle.mjs\",\"move\"]"
+              },
+              "observation_id": "jag_observation_b6236b2c3df9223195e2e6f0472940d69343bfef20fe89a05e36b690964582f0",
+              "source_map_reference": null,
+              "properties": {},
+              "evidence": {
+                "authority": "ast-static-analysis",
+                "state": "observed",
+                "confidence": "exact",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+                  "sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "start": {
+                      "line": 180,
+                      "column": 9
+                    },
+                    "end": {
+                      "line": 180,
+                      "column": 13
+                    },
+                    "kind": "source-range",
+                    "source": "bundle.mjs"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "recover-module-export",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "Cross-function mutation and dynamic property resolution remain unknown.",
+                  "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+                  "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+                  "Return sites include only direct callable returns; nested callable returns remain separate.",
+                  "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+                ],
+                "evidence_ids": []
+              }
+            },
+            {
+              "node_id": "jag_node_2d1550735da256b5844c952f15f9ac01eac309a069e6992fc6c722d9fdf2e10d",
+              "kind": "javascript-module",
+              "identity": {
+                "strategy": "artifact-local-key",
+                "stability": "artifact-version",
+                "artifact_sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+                "namespace": "module-export",
+                "key": "[\"44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97\",\"bundle.mjs\",\"move\"]"
+              },
+              "observation_id": "jag_observation_f0804b1dc67f51ac171aba54fb553271121b5a01a682c3e02bde422b8fec2103",
+              "source_map_reference": null,
+              "properties": {},
+              "evidence": {
+                "authority": "static-relationship-inference",
+                "state": "inferred",
+                "confidence": "high",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+                  "sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "start": {
+                      "line": 176,
+                      "column": 0
+                    },
+                    "end": {
+                      "line": 178,
+                      "column": 1
+                    },
+                    "kind": "source-range",
+                    "source": "bundle.mjs"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "recover-export-return-shapes",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "Cross-function mutation and dynamic property resolution remain unknown.",
+                  "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+                  "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+                  "Return shapes are inferred from inert syntax and do not prove runtime behavior.",
+                  "Return sites include only direct callable returns; nested callable returns remain separate.",
+                  "Static syntax does not prove that this relationship executes at runtime.",
+                  "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+                ],
+                "evidence_ids": []
+              }
+            },
+            {
+              "node_id": "jag_node_3d78c4c02b29de3bdf5f2471b2940b2eb823dad4d4929c36ff8bed5425eaca36",
+              "kind": "artifact",
+              "identity": {
+                "strategy": "content-digest",
+                "stability": "global-exact",
+                "sha256": "61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030"
+              },
+              "observation_id": "jag_observation_fda4262dc2e3717e17c09d2e0e983ca2cc55c90260fc50d33686e640fba049d1",
+              "source_map_reference": null,
+              "properties": {},
+              "evidence": {
+                "authority": "artifact-bytes",
+                "state": "observed",
+                "confidence": "exact",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030",
+                  "sha256": "61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "kind": "artifact-path",
+                    "path": "package.json"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "inventory-relevant-file",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [],
+                "evidence_ids": []
+              }
+            },
+            {
+              "node_id": "jag_node_738b04f44e12a66c9e6cbce30f13d9a2bd78ea3d24bd6a3d182ab06d6e32de1c",
+              "kind": "unknown",
+              "identity": {
+                "strategy": "artifact-local-key",
+                "stability": "artifact-version",
+                "artifact_sha256": "61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030",
+                "namespace": "static-parse-scope",
+                "key": "select-javascript-sources:package.json"
+              },
+              "observation_id": "jag_observation_d67010bf92b05128289a94d7ca193b1e37bf13f4ce1a2edf4bf1d0debff042f8",
+              "source_map_reference": null,
+              "properties": {},
+              "evidence": {
+                "authority": "artifact-bytes",
+                "state": "unavailable",
+                "confidence": "unknown",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030",
+                  "sha256": "61fc725c99e8273c0799147903096aefbdf062abf6eb92aba89036f6c8a44030"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "kind": "artifact-path",
+                    "path": "package.json"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "select-javascript-sources",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "partial",
+                  "truncated": false,
+                  "omitted_count": null,
+                  "limits": []
+                },
+                "limitations": [
+                  "Source is outside the caller-selected source_paths; it was inventoried but not analyzed."
+                ],
+                "evidence_ids": []
+              }
+            },
+            {
+              "node_id": "jag_node_b59a8d3f3a05936c7b2caa0fc150c3ae3081e67ff5f2c6521bfa044af1387aa1",
+              "kind": "javascript-module",
+              "identity": {
+                "strategy": "artifact-local-key",
+                "stability": "artifact-version",
+                "artifact_sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+                "namespace": "source-module",
+                "key": "44d942b904cad8fa58be86b44e6eb9a8f49b8d5d93feef38679774ad586a0a97:bundle.mjs"
+              },
+              "observation_id": "jag_observation_5205e7d65e107834d1c4fbc8dcb224eee8d76f4b6f27db521470ffa85ad00f93",
+              "source_map_reference": null,
+              "properties": {},
+              "evidence": {
+                "authority": "ast-static-analysis",
+                "state": "observed",
+                "confidence": "exact",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6",
+                  "sha256": "759a31bb536a350b2bed13f455a48db4cf0e755360364ef43becee978b2fbfc6"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "start": {
+                      "line": 1,
+                      "column": 0
+                    },
+                    "end": {
+                      "line": 181,
+                      "column": 0
+                    },
+                    "kind": "source-range",
+                    "source": "bundle.mjs"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "recover-source-module",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "Cross-function mutation and dynamic property resolution remain unknown.",
+                  "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+                  "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+                  "Return sites include only direct callable returns; nested callable returns remain separate.",
+                  "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+                ],
+                "evidence_ids": []
+              }
+            }
+          ],
+          "source_coverage": {
+            "source_selection": {
+              "requested_paths": [
+                "bundle.mjs"
+              ],
+              "unselected_files": 1
+            },
+            "application": {
+              "status": "partial",
+              "truncated": false,
+              "omitted_count": null,
+              "limits": []
+            },
+            "semantic": {
+              "status": "unknown",
+              "truncated": false,
+              "omitted_nodes": 0,
+              "omitted_relations": 0,
+              "limits": []
+            },
+            "application_unknown_count": 1,
+            "semantic_unknown_count": 253
+          }
+        },
+        "confidence": "derived",
+        "authority": "shipped-artifact",
+        "environment": null,
+        "limitations": [
+          "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+          "Caller-selected source analysis leaves 1 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+          "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+          "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+          "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+          "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+          "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+          "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+          "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+          "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+          "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+          "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+          "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+          "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+          "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+          "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+          "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+          "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+        ],
+        "relationship_coverage": null,
+        "locations": [
+          {
+            "kind": "artifact-path",
+            "path": "/private/var/folders/45/rkfxvdzj5jg_k1x9lq37rc5r0000gn/T/rea-trial-eg0axy73/app"
+          }
+        ],
+        "evidence_links": [
+          "ev_f4fd77d8693cc5854d78aed9cfaf0b42ad1469e30640b136568cd91ca4478963"
+        ]
+      }
+    },
+    "error": null,
+    "status": "completed"
+  }
+]

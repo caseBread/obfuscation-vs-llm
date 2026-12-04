@@ -1,0 +1,21 @@
+{
+  "game": "10block",
+  "level": "E",
+  "repeat": 1,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "low",
+  "status": "completed",
+  "inputSha256": "501c6511f1757df8ba62a83313f7f6bfc5e732ed0a210f08ca4a9b518ecae689",
+  "answerSha256": "db0744735f41f3301360f4a22bbaadda396bd544736cb4016666a9e48041f53c",
+  "promptSha256": "20f8a80755f0d8ae95e77d0f540e77d029730e81626c5ca9f8c7491fed015fd3",
+  "elapsedSeconds": 65.549,
+  "usage": {
+    "input_tokens": 82886,
+    "cached_input_tokens": 64640,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3152,
+    "reasoning_output_tokens": 0
+  },
+  "reaCalls": 1,
+  "verifiedAnalyses": 1
+}
