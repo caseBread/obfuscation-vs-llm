@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id)
 const slides = [...document.querySelectorAll('.slide')]
-const titles = ['실험 개요','블록 복원','비용 비교','실행 기록']
+const titles = ['실험 개요','블록 복원','복원 시연','비용 비교','실행 기록']
 const configs = {
   input: ['총 입력', r=>r.usage.input_tokens, '토큰', '요청마다 번들 전문과 도구 문맥이 포함된다. 긴 번들을 전달하는 비용도 들어 있다.'],
   fresh: ['비캐시 입력', r=>r.usage.input_tokens-r.usage.cached_input_tokens, '토큰', '실행마다 총 입력에서 캐시 입력을 뺀 후 중앙값을 구했다. 실제 청구액은 수집하지 않았다.'],
@@ -55,7 +55,7 @@ const palette=['#ff7138','#ee8150','#efddbb','#373c34','#9fa399']
 function blocks(){
   if(page===1){
     const p=DATA.catalog[+$('shape').value]
-    return p.cells.map(([x,y])=>[x-(p.bbox.w-1)/2,(p.bbox.h-1)/2-y,0,0])
+    return p.cells.map(([y,x])=>[x-(p.bbox.w-1)/2,(p.bbox.h-1)/2-y,0,0])
   }
   const list=[]
   for(let y=0;y<5;y++)for(let z=0;z<5;z++)for(let x=0;x<5;x++){
@@ -116,12 +116,64 @@ $('shape').onchange=exhibit
 window.addEventListener('resize',size)
 document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);if(!document.hidden&&page<2&&renderer)frame=requestAnimationFrame(loop)})
 motion.addEventListener('change',()=>{if(page<2)exhibit()})
+const samples=DATA.samples
+const compare=$('comparePiece')
+DATA.catalog.forEach((p,i)=>compare.add(new Option((i+1)+' / 37 · '+p.id,i)))
+const tour=[0,11,15,20]
+let timer=null,step=0
+function stopTour(){
+  clearTimeout(timer);timer=null
+  $('playTour').textContent='▶ 자동 시연'
+}
+function renderComparison(index){
+  compare.value=String(index)
+  const ref=DATA.catalog[index]
+  const base=new Set(ref.cells.map(String))
+  const e=samples.E.catalog[index]
+  const actual=new Set(e.cells.map(String))
+  const missing=[...base].filter(k=>!actual.has(k)).length, extra=[...actual].filter(k=>!base.has(k)).length
+  const columns=[['원본 정답',ref,null],...['A','B','E'].map((l,i)=>[['A · 난독화 전 복원','B · 일반 난독화 복원','E · 데이터 VM 복원'][i],samples[l].catalog[index],samples[l]])]
+  const extent=Math.max(3,...columns.flatMap(([,p])=>p.cells.flat().map(v=>v+1)))
+  $('boards').replaceChildren()
+  for(const [title,p,sample] of columns){
+    const card=document.createElement('article')
+    const correct=!sample||sample.matches[index]
+    card.className='board'+(correct?'':' bad')
+    const got=new Set(p.cells.map(String))
+    let grid=''
+    for(let row=0;row<extent;row++)for(let col=0;col<extent;col++){
+      const k=[row,col].join(','),before=base.has(k),after=got.has(k),x=col*20,y=row*20
+      const color=before&&after?'#dcdccb':after?'#ff7846':'#24271f'
+      grid+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="18" height="18" rx="2" stroke="'+(before&&!after?'#ff7846':'#45473d')+'" fill="'+color+'"/>'
+      if(before!==after)grid+='<text x="'+(x+10)+'" y="'+(y+14)+'" text-anchor="middle" font-size="13" fill="'+(after?'#151612':'#ff956f')+'">'+(after?'+':'×')+'</text>'
+    }
+    card.innerHTML='<strong>'+title+'</strong><span class="cap">'+(sample?sample.run+' · '+sample.correct+'/37':'10Block · 기준 좌표')+'</span><svg role="img" aria-label="'+p.id+' 블록 '+p.cells.length+'칸" viewBox="0 0 '+extent*20+' '+extent*20+'">'+grid+'</svg><span class="cap">'+(sample?(correct?'✓ 항목 일치':'× 항목 불일치'):'원본 블록')+' · '+p.cells.length+'칸</span>'
+    $('boards').append(card)
+  }
+  const detail=missing||extra?'원본에서 '+missing+'칸이 빠지고 '+extra+'칸이 추가됐다.':samples.E.matches[index]?'원본과 정확히 일치한다.':JSON.stringify(ref.cells)!==JSON.stringify(e.cells)?'모양은 같지만 좌표의 나열 순서가 달라졌다.':'모양은 같지만 블록 속성이 달라졌다.'
+  $('verdict').textContent=ref.id+'  /  E 복원본은 '+detail
+  $('cellCode').textContent=columns.map(([title,p])=>title+'  '+JSON.stringify(p)).join('\n')
+}
+function playTour(){
+  stopTour(); step=0
+  function advance(){
+    renderComparison(tour[step++]);$('playTour').textContent='Ⅱ 일시 정지 · '+step+'/'+tour.length
+    timer=setTimeout(step===tour.length?stopTour:advance,4200)
+  }
+  advance()
+}
+$('playTour').onclick=()=>timer?stopTour():playTour()
+compare.onchange=()=>{stopTour();renderComparison(Number(compare.value))}
+$('codeView').ontoggle=()=>{if($('codeView').open)stopTour()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTour()})
+
 function go(i){
+  stopTour()
   page=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.hidden=j!==page)
   const buttons=[...document.querySelector('footer nav').children]
   buttons.forEach((b,j)=>{b.classList.toggle('current',j===page);b.setAttribute('aria-current',j===page?'step':'false')})
-  $('pos').textContent='0'+(page+1);$('prev').disabled=page===0;$('next').disabled=page===3
-  yaw=page===0?.05:-.18;pitch=0;exhibit();window.scrollTo(0,0)
+  $('pos').textContent='0'+(page+1);$('prev').disabled=page===0;$('next').disabled=page===slides.length-1
+  yaw=page===0?.05:-.18;pitch=0;exhibit();if(page===2){if(motion.matches)renderComparison(15);else playTour()}window.scrollTo(0,0)
 }
 titles.forEach((t,i)=>button(document.querySelector('footer nav'),t,()=>go(i)))
 $('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1)
@@ -129,4 +181,5 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.altKey
 $('full').hidden=!document.fullscreenEnabled
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').textContent='전체 화면 사용 불가'}}
 document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'전체 화면 종료 ⛶':'전체 화면 ⛶')
-go(0)
+window.addEventListener('hashchange',()=>{if(location.hash==='#replay')go(2)})
+go(location.hash==='#replay'?2:0)
