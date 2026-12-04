@@ -7,18 +7,26 @@ import type { Options } from './options'
 export { transformModule }
 export { verifyPair } from './verify'
 export type { Level, Options, Report } from './options'
-export const obfuscate = createUnplugin<Options | undefined>((options = {}) => {
+export const obfuscate = createUnplugin<Options | undefined>((options = {}, meta) => {
   const include = picomatch(options.include ?? ['**/*'])
   const exclude = picomatch(options.exclude ?? [])
   return {
     name: 'obfuscate-vm',
     enforce: 'pre',
-    resolveId(id) {
+    ...(meta.framework === 'webpack' ? {
+      webpack(compiler: import('webpack').Compiler) {
+        new compiler.webpack.NormalModuleReplacementPlugin(
+          /^vite-plugin-obfuscate-vm\/runtime$/, require.resolve('./interpreter.mjs')
+        ).apply(compiler)
+      }
+    } : {
+    resolveId(id: string) {
       if (id === runtimeId) return runtimeId
     },
-    load(id) {
+    load(id: string) {
       if (id === runtimeId) return runtimeSource
     },
+    }),
     transformInclude(id) {
       const key = moduleKey(id, options.root)
       return (

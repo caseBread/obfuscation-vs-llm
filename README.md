@@ -1,6 +1,37 @@
 # vite-plugin-obfuscate-vm
 
-선택한 ESM 게임 커널을 Babel AST로 분석하고, 공개 API의 원본·후보 실행 결과가 일치한 모듈만 빌드에 전달하는 TypeScript 플러그인이다. A~E 번들로 정적 분석에 드는 복원 비용을 비교하는 연구를 위해 만들었다.
+React·Next.js 앱의 빌드 설정에 연결하는 JS/TS 난독화 플러그인이다. 설치 대상은 이 패키지이며, 게임 세 종은 효과를 측정하기 위한 실험 입력이다.
+
+## 내 앱에 연결하기
+
+저장소 루트에서 `npm ci && npm pack`으로 설치 파일을 만든 뒤, 앱에서 `npm install -D /path/to/vite-plugin-obfuscate-vm-0.1.0.tgz`를 실행한다. React + Vite에서는 `vite.config.ts`의 plugins 배열에 다음 플러그인을 추가한다.
+
+```ts
+import obfuscate from 'vite-plugin-obfuscate-vm/vite'
+
+export default {
+  plugins: [obfuscate({ level: 'C', include: ['src/pricing/**'] })]
+}
+```
+
+Next.js 16에서는 `next.config.js`에서 클라이언트 webpack 빌드에 추가하고 `next build --webpack`으로 빌드한다. 현재 Turbopack 어댑터는 제공하지 않는다.
+
+```js
+const obfuscate = require('vite-plugin-obfuscate-vm/webpack')
+
+module.exports = {
+  webpack(config, { dev, isServer }) {
+    if (!dev && !isServer) {
+      config.plugins.push(obfuscate({ level: 'C', include: ['src/pricing/**'] }))
+    }
+    return config
+  }
+}
+```
+
+[결제 화면 예제](examples/checkout)는 같은 React 컴포넌트를 Vite와 Next.js Pages Router에서 빌드한다. 루트에서 `npm ci && npm pack` 후 `cd examples/checkout && npm install`을 실행하고 `npm run build:vite` 또는 `npm run build:next`로 확인한다. 예제는 D와 `@obfuscate:vm`을 사용한다. 빌드 로그의 `emitted`, `applied`, `verification`으로 실제 적용을 확인할 수 있다. 앱의 순수 계산 모듈부터 선택하는 방식이며, React 훅·DOM 의존 모듈 등 검증할 수 없는 대상은 원본으로 폴백한다.
+
+## 실험 자료
 
 **11월 25일 실험의 로컬 재현 결과**는 [HTML 보고서](research/results/report.html)에 있다. 10Block의 37종 카탈로그, D/E 출력 파일, 각 패스의 실제 적용 대상, 기존 AI 복원 6회의 중앙값을 확인할 수 있다. 원 실험의 추출 모듈·숨은 테스트·프롬프트와 이번 입력의 차이도 기록했다.
 

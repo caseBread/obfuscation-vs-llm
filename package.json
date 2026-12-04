@@ -22,7 +22,7 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/emit-interpreter.cjs",
     "prepare": "npm run build",
     "test": "npm run build && node --test test/*.test.cjs",
     "verify": "npm run build && node dist/cli.js --verify examples/kernel.js",
