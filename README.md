@@ -28,6 +28,12 @@ company/internal code or tooling is involved.
 | **D** | Selected logic kernels compiled to **stack-machine bytecode**, run by an injected interpreter `__vm0`. |
 | **E** | D **plus data virtualization**: a readable data table (e.g. a shape `CATALOG`) is compiled to the same bytecode VM, so its literal structure vanishes from the source. |
 
+D and E also take an optional **`seed`** (interpreter obfuscation): the bytecode
+is key-encoded (FNV-1a seed → key) and the bundle must run an inline decoder
+`__vd` before `__vm0`, so the attacker has to recover the decoder before any
+program or data can be read. The seeded variant is the one measured as `E`
+below, and it is what drives most of the cost (see the ablation).
+
 Non-compilable functions (callbacks, spread/rest, async/generator, etc.) fall
 back to a lower level and are logged — never a broken bundle.
 
@@ -40,6 +46,7 @@ src/obf/transform.ts  module source -> level A/D/E (kernel VM-ing + data virtual
 src/games/<game>/     sample games (pure logic + a data table) — written from scratch
 test/                 equivalence gates: compiler<->interpreter, and A/D/E <-> original
 harness/run.mjs       reconstruction cost harness (isolated `claude -p`, static-only, token/time/cost + scoring)
+tool/aggregate.mjs    aggregate harness runs (.jsonl) into per-level medians + an A->E delta table
 ```
 
 ## Running
@@ -48,28 +55,56 @@ harness/run.mjs       reconstruction cost harness (isolated `claude -p`, static-
 npm install          # uses public npm registry (see .npmrc)
 npm test             # equivalence gates (fuzzed, mismatch 0 required)
 
-# build bundles for a game, then measure reconstruction cost of one level
-node harness/run.mjs blockdrop A sonnet
-node harness/run.mjs blockdrop E sonnet
+# measure reconstruction cost of one level (append each run to a .jsonl)
+node harness/run.mjs blockdrop A sonnet rea >> recon-out/rea.jsonl
+node harness/run.mjs blockdrop E sonnet rea >> recon-out/rea.jsonl
+
+# aggregate the runs into per-level medians + an A->E delta table
+node tool/aggregate.mjs recon-out/rea.jsonl
 ```
 
-## First result (blockdrop, sonnet low, n=1)
+`recon-out/` is gitignored (measurement outputs stay local); `tool/aggregate.mjs`
+is the committed, reproducible bridge from the raw runs to the numbers below.
+
+## Result (blockdrop, sonnet low, REA attacker, n=3 medians)
 
 Direction matches the original study: obfuscation does not reduce reconstruction
-accuracy, it raises cost.
+accuracy, it raises cost. The attacker is REA restricted to static-analysis
+tools (no code execution); `A` is the plain bundle, `E` is the seeded
+bytecode-VM + data-virtualization bundle. Both reconstruct correctly in all 3
+runs; only the cost differs.
 
 | metric | A (plain) | E (obfuscated) | Δ |
 | --- | --- | --- | --- |
-| accuracy | 201/201 | 201/201 | preserved |
-| wall time | 22.0s | 37.7s | +71% |
-| output (reasoning) tokens | 2,434 | 5,075 | +108% |
-| cost | $0.38 | $0.43 | +13% |
-| input tokens | 178,527 | 189,408 | +6% |
+| accuracy | pass (3/3) | pass (3/3) | preserved |
+| output (reasoning) tokens | 6,131 | 29,118 | **+375%** |
+| wall time | 197.6s | 334.0s | **+69%** |
+| input tokens | 705,057 | 514,692 | −27% |
+| cost | $1.47 | $1.32 | −10% |
 
-Input tokens barely move because at this bundle size they are dominated by the
-agent's fixed system/tool context, not the bundle — so time and output tokens
-are the cleaner cost signals. n=1, high variance; reps and a larger catalog
-would sharpen the magnitude.
+Obfuscation hits **reasoning, not reading**. On the plain bundle the attacker
+reads source and its input tokens are large; on `E` there is little to read but
+the decoder `__vd` and the VM have to be run *in the model's head*, so reasoning
+(output) tokens jump ~5×. Input tokens and dollar cost are therefore the weak
+signals here — input is dominated by the agent's fixed system/tool context at
+this bundle size, and sonnet's cheap input price keeps the bill from reflecting
+the reasoning blow-up. Time and output tokens are the clean cost signals.
+
+### Ablation — the seeded interpreter encoding is the driver
+
+Two REA rounds bracket the `seed` (interpreter obfuscation) change. Same game,
+same static-only attacker, same `E` logic+data virtualization — the only
+difference is whether the bytecode/interpreter is key-encoded:
+
+| `E` variant | output tokens vs A | wall time vs A |
+| --- | --- | --- |
+| data-virtualization only (no seed) | +41% | +9% |
+| + seeded bytecode encoding | **+375%** | **+69%** |
+
+Virtualizing logic and data alone is a modest tax; forcing the attacker to first
+recover the decoder is what makes static reconstruction expensive. (n=3 per
+round, two rounds rather than one controlled sweep — treat the magnitudes as
+indicative.)
 
 ## Use as a bundler plugin
 
@@ -95,7 +130,8 @@ REA tools the attacker actually invoked.
 
 ## Status
 
-Done: VM core (D), data virtualization (E), equivalence gates, reconstruction
-harness (incl. REA-attacker mode), `blockdrop` sample, unplugin wrapper +
-Vite/Next examples. Next: B/C passes, `pushpuzzle` + `fiveinrow` samples,
-multi-rep aggregation and a report.
+Done: VM core (D), data virtualization (E), seeded interpreter encoding,
+equivalence gates, reconstruction harness (incl. REA-attacker mode), `blockdrop`
+sample, unplugin wrapper + Vite/Next examples, `tool/aggregate.mjs` + the n=3
+REA result above. Next: B/C passes, `pushpuzzle` + `fiveinrow` samples, a
+multi-game REA sweep.
