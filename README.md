@@ -4,7 +4,9 @@
 
 **11월 25일 실험의 로컬 재현 결과**는 [HTML 보고서](research/results/report.html)에 있다. 10Block의 37종 카탈로그, D/E 출력 파일, 각 패스의 실제 적용 대상, 기존 AI 복원 6회의 중앙값을 확인할 수 있다. 원 실험의 추출 모듈·숨은 테스트·프롬프트와 이번 입력의 차이도 기록했다.
 
-**12월 4일 추가 실험**은 GPT-6-Luna low로 세 게임의 번들을 다시 복원하고 게임별 시나리오를 채점했다. [Luna low 결과 보고서](research/luna/report.html) · [실행 절차](research/luna/README.md)
+**12월 4일 공식 REA 실험**은 Luna low가 REA MCP로 각 번들을 정적 분석한 후 복원한 27회 측정이다. [REA 결과 보고서](research/rea/report.html) · [실행 절차 및 증거 로그](research/rea/README.md)
+
+**12월 4일 도구 없는 대조 실험**은 GPT-6-Luna low로 세 게임의 번들을 다시 복원하고 게임별 시나리오를 채점했다. [Luna low 결과 보고서](research/luna/report.html) · [실행 절차](research/luna/README.md)
 
 ## 설치와 실행
 

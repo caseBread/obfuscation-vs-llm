@@ -6,7 +6,8 @@ const { isDeepStrictEqual } = require('node:util')
 const { createHash } = require('node:crypto')
 const cases = require('./scenarios.cjs')
 const bundles = path.resolve(__dirname, '../results')
-const runs = path.join(__dirname, 'runs')
+const resultDir = process.argv.includes('--rea') ? path.resolve(__dirname, '../rea') : __dirname
+const runs = path.join(resultDir, 'runs')
 const sha = (v) => createHash('sha256').update(v).digest('hex')
 function evaluate(source, game) {
   const child = spawnSync(
@@ -111,7 +112,7 @@ const result = {
   rows
 }
 if (!process.argv.includes('--partial'))
-  fs.writeFileSync(path.join(__dirname, 'results.json'), JSON.stringify(result, null, 2) + '\n')
+  fs.writeFileSync(path.join(resultDir, 'results.json'), JSON.stringify(result, null, 2) + '\n')
 console.log(
   JSON.stringify({
     scenarios: result.scenarioCounts,
