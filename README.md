@@ -71,8 +71,31 @@ agent's fixed system/tool context, not the bundle — so time and output tokens
 are the cleaner cost signals. n=1, high variance; reps and a larger catalog
 would sharpen the magnitude.
 
+## Use as a bundler plugin
+
+`src/plugin.ts` wraps the engine as an [unplugin](https://unplugin.unjs.io/) —
+one function in the build config, works across Vite / Rollup / webpack /
+esbuild / Rspack. The user sets `level` and `include`; targets come from
+`@obfuscate:vm` / `@obfuscate:data` annotations (or explicit `vmFns` /
+`dataExports`). A module that fails to transform is left untouched. See
+`examples/vite.config.ts` and `examples/next.config.js` (client bundles only).
+
+```ts
+import obfuscate from "obfuscate-vm/vite";
+export default defineConfig({ plugins: [obfuscate({ level: "E", include: ["src/game/**"] })] });
+```
+
+## Reconstruction attacker: REA
+
+`harness/run.mjs blockdrop <level> sonnet rea` runs the attacker with the REA
+(reverse-engineering) MCP server attached, restricted to its static-analysis
+tools (no code execution). Needs `rea-agents` reachable and a longer
+`MCP_TIMEOUT` (set by the harness). `reaCalls` in the result records how many
+REA tools the attacker actually invoked.
+
 ## Status
 
 Done: VM core (D), data virtualization (E), equivalence gates, reconstruction
-harness, `blockdrop` sample. Next: B/C passes, `pushpuzzle` + `fiveinrow`
-samples, multi-rep aggregation and a report.
+harness (incl. REA-attacker mode), `blockdrop` sample, unplugin wrapper +
+Vite/Next examples. Next: B/C passes, `pushpuzzle` + `fiveinrow` samples,
+multi-rep aggregation and a report.

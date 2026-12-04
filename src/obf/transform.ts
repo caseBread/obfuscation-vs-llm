@@ -52,6 +52,37 @@ function vmCall(bc: number[], consts: unknown[], caps: string[], paramNames: str
   return `__vm0(${JSON.stringify(bc)},${K},[${caps.join(",")}],[${paramNames.join(",")}])`;
 }
 
+/**
+ * Scan source for `@obfuscate:vm` / `@obfuscate:data` annotations so a bundler
+ * plugin can pick targets without the user naming functions by hand.
+ */
+export function collectAnnotated(src: string): { vmFns: string[]; dataExports: string[] } {
+  const vmFns: string[] = [];
+  const dataExports: string[] = [];
+  const has = (node: t.Node | null | undefined, tag: string): boolean =>
+    !!node?.leadingComments?.some((c) => c.value.includes(tag));
+  let ast;
+  try {
+    ast = parse(src, { sourceType: "module", plugins: ["typescript", "jsx"] });
+  } catch {
+    return { vmFns, dataExports };
+  }
+  traverse(ast, {
+    FunctionDeclaration(path) {
+      const name = path.node.id?.name;
+      if (!name) return;
+      const parent = path.parent; // ExportNamedDeclaration wraps `export function`
+      if (has(path.node, "@obfuscate:vm") || has(parent, "@obfuscate:vm")) vmFns.push(name);
+    },
+    VariableDeclaration(path) {
+      const tagged = has(path.node, "@obfuscate:data") || has(path.parent, "@obfuscate:data");
+      if (!tagged) return;
+      for (const d of path.node.declarations) if (t.isIdentifier(d.id)) dataExports.push(d.id.name);
+    },
+  });
+  return { vmFns: [...new Set(vmFns)], dataExports: [...new Set(dataExports)] };
+}
+
 export function obfuscate(src: string, level: Level, opts: ObfOptions = {}): ObfResult {
   const log: string[] = [];
   const ast = parse(src, { sourceType: "module" });

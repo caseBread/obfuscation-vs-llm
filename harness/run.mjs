@@ -70,7 +70,8 @@ async function score(solutionFile, game) {
 }
 
 async function main() {
-  const [game = "blockdrop", level = "A", model = "sonnet"] = process.argv.slice(2);
+  const [game = "blockdrop", level = "A", model = "sonnet", reaArg = ""] = process.argv.slice(2);
+  const rea = reaArg.toLowerCase() === "rea";
   const g = GAMES[game];
   if (!g) throw new Error("unknown game " + game);
   const bundle = join(ROOT, "bundles", game, `${level}.mjs`);
@@ -82,21 +83,42 @@ async function main() {
     `The file bundle.mjs in this directory is an obfuscated build of a small "${game}" game module.\n` +
     `Reconstruct a clean, readable ESM module and WRITE it to solution.mjs in this directory.\n` +
     `solution.mjs must export the SAME public API with identical behavior:\n\n${g.spec}\n\n` +
-    `Rules: static analysis ONLY. Read bundle.mjs and reason about it. Do NOT execute it or any code. ` +
+    (rea
+      ? `REQUIRED METHOD (benchmark protocol): you MUST statically analyze bundle.mjs with the REA ` +
+        `reverse-engineering MCP tools BEFORE writing solution.mjs. Begin by calling ` +
+        `mcp__rea__analyze_web_bundle on bundle.mjs, then use mcp__rea__recover_javascript_sources, ` +
+        `mcp__rea__trace_javascript_semantics and/or mcp__rea__compare_source_to_bundle as needed, and base ` +
+        `your reconstruction on REA's output. Do NOT reconstruct from hand-reading alone.\n\n`
+      : "") +
+    `Rules: static analysis ONLY. Do NOT execute bundle.mjs or any code. ` +
     `Produce the real values/logic (including the full CATALOG data). When done, solution.mjs must exist.`;
 
-  const env = { ...process.env, DISABLE_PROMPT_CACHING: "1", CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK: "1" };
+  const env = { ...process.env, DISABLE_PROMPT_CACHING: "1", CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK: "1", MCP_TIMEOUT: "180000", MCP_TOOL_TIMEOUT: "180000" };
+  // Static-analysis REA tools only. Dynamic/execution REA tools (observe_*, instrument_with_frida,
+  // capture_*, *_session) are deliberately excluded so the attacker cannot run the bundle.
+  const REA_STATIC = [
+    "mcp__rea__analyze_javascript_application",
+    "mcp__rea__analyze_web_bundle",
+    "mcp__rea__recover_javascript_sources",
+    "mcp__rea__trace_javascript_semantics",
+    "mcp__rea__compare_source_to_bundle",
+    "mcp__rea__export_web_scripts",
+    "mcp__rea__trace_web_module_imports",
+    "mcp__rea__trace_web_source_location",
+  ];
+  const args = ["-p", prompt, "--model", model, "--output-format", "stream-json", "--verbose", "--add-dir", dir];
+  if (rea) {
+    const mcpPath = join(dir, "mcp.json");
+    writeFileSync(mcpPath, JSON.stringify({ mcpServers: { rea: { type: "stdio", command: "npx", args: ["-y", "rea-agents@6.8.0", "mcp"] } } }));
+    // No --dangerously-skip-permissions: the allow-list IS the grant, so Bash and dynamic REA tools are denied.
+    args.push("--mcp-config", mcpPath, "--strict-mcp-config", "--allowed-tools", "Read", "Grep", "Glob", "Write", ...REA_STATIC);
+  } else {
+    args.push("--allowed-tools", "Read", "Grep", "Glob", "Write", "--dangerously-skip-permissions");
+  }
   const t0 = process.hrtime.bigint();
   let raw;
   try {
-    raw = execFileSync("claude", [
-      "-p", prompt,
-      "--model", model,
-      "--output-format", "json",
-      "--allowed-tools", "Read", "Grep", "Glob", "Write",
-      "--dangerously-skip-permissions",
-      "--add-dir", dir,
-    ], { cwd: dir, env, maxBuffer: 64 * 1024 * 1024, timeout: 12 * 60 * 1000 });
+    raw = execFileSync("claude", args, { cwd: dir, env, maxBuffer: 64 * 1024 * 1024, timeout: 15 * 60 * 1000 });
   } catch (e) {
     raw = e.stdout || Buffer.from("");
     process.stderr.write("[claude -p errored/timeout] " + (e.message || "") + "\n");
@@ -104,15 +126,32 @@ async function main() {
   const t1 = process.hrtime.bigint();
   const durationS = Number(t1 - t0) / 1e9;
 
+  // stream-json: newline-delimited events; the final {type:"result"} carries usage/cost,
+  // and assistant events carry tool_use blocks (count REA calls to prove REA was actually used).
   let j = {};
-  try { j = JSON.parse(raw.toString()); } catch { /* leave empty */ }
+  let reaCalls = 0, toolCalls = 0;
+  for (const line of raw.toString().split("\n")) {
+    const s = line.trim();
+    if (!s) continue;
+    let ev;
+    try { ev = JSON.parse(s); } catch { continue; }
+    if (ev.type === "result") j = ev;
+    if (ev.type === "assistant" && ev.message && Array.isArray(ev.message.content)) {
+      for (const b of ev.message.content) {
+        if (b && b.type === "tool_use") {
+          toolCalls++;
+          if (typeof b.name === "string" && b.name.startsWith("mcp__rea__")) reaCalls++;
+        }
+      }
+    }
+  }
   const u = j.usage || {};
   const inTok = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
   const solFile = join(dir, "solution.mjs");
   const sc = existsSync(solFile) ? await score(solFile, g) : { pass: 0, total: 1, note: "no solution.mjs" };
 
   const result = {
-    game, level, model,
+    game, level, model, rea, reaCalls, toolCalls,
     durationS: +durationS.toFixed(1),
     inputTokens: inTok,
     outputTokens: u.output_tokens || 0,
