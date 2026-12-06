@@ -120,6 +120,23 @@ import obfuscate from "obfuscate-vm/vite";
 export default defineConfig({ plugins: [obfuscate({ level: "E", include: ["src/game/**"] })] });
 ```
 
+### Per-function VM rules
+
+```ts
+/*! @obfuscate:vm-private */
+export function discount(price: number) {
+  return Math.floor(price * 0.9);
+}
+```
+
+Mark a named function declaration with `@obfuscate:vm-private` to give it a dedicated VM at level D or E. Use the preserved `/*!` comment shown above when TypeScript is transpiled before the plugin. You can also set `privateVmFns: ["discount"]` in the plugin options. A private selection takes precedence over `vmFns`. Plain `@obfuscate:vm` functions and level E data use the module's shared VM. Unsupported functions fall back without emitting a private runtime.
+
+For each selected declaration, the compiler assigns opcode numbers and an operand key, and emits an interpreter with matching dispatch cases. The same module and function identities produce repeatable builds. Each successfully compiled private function adds one interpreter to the module. The scope of this option is a function declaration; the plugin does not infer page boundaries.
+
+#### Component experiment on 10block
+
+In 12 paired trials on two `10block` tasks, a disassembler supplied for a previously studied component decoded the target in 12/12 shared-rule trials and 0/12 changed-rule trials. With REA static analysis and shell access, `gpt-6.2-sol` at low reasoning effort still reconstructed every target. Changing rules took longer in 11/12 pairs (median paired increase of 3.09 seconds). Total tokens increased in 5/12 pairs. In a separate Vite production build protecting scoring, layout, and piece selection, three VMs increased first-screen Brotli-compressed JS by 4.9% over one shared VM (7.15 to 7.50 kB). Putting each VM runtime in a separate JS file increased the corresponding overhead to 16.7% (7.26 to 8.47 kB).
+
 ## Reconstruction attacker: REA
 
 `harness/run.mjs blockdrop <level> sonnet rea` runs the attacker with the REA
