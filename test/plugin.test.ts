@@ -64,3 +64,69 @@ describe("unplugin wrapper (rollup adapter)", () => {
     expect(plugin.transformInclude.call({}, GAME)).toBe(true);
   });
 });
+
+describe("private function patterns", () => {
+  const marked = "/*! @obfuscate:vm-private */";
+
+  it("uses distinct, repeatable instruction streams for identical functions", async () => {
+    const src = `\n${marked} export function first(n) { return n * 3; }
+      ${marked} export function second(n) { return n * 3; }
+      export function plain(n) { return n * 3; }`;
+    const plugin: any = unpluginObfuscate.rollup({});
+    const build = (id: string) => rollupTransform(plugin).call({}, src, id);
+    const { code } = await build("/app/a.js");
+    const streams = [...code.matchAll(/return _vmPrivate\d*\((\[[\d, ]+\])/g)].map(m => m[1]);
+    expect(new Set(streams).size).toBe(2);
+    expect(code).not.toContain("__vm0");
+    expect(code).toBe((await build("/app/a.js")).code);
+    expect(code).not.toBe((await build("/app/b.js")).code);
+    const disabled: any = unpluginObfuscate.rollup({ annotations: false });
+    expect(await rollupTransform(disabled).call({}, src, "/app/a.js")).toBeNull();
+  });
+
+  it("only emits an interpreter for supported, selected declarations", async () => {
+    const src = `${marked} export async function later(n) { return n; }
+      ${marked} export function pick(n) { return n + 1; }
+      export function other() { function pick(n) { return n + 2; } return pick(5); }`;
+    const plugin: any = unpluginObfuscate.rollup({});
+    const { code } = await rollupTransform(plugin).call({}, src, "/app/c.js");
+    expect(code.match(/function _vmPrivate\d*\(/g)).toHaveLength(1);
+    expect(code).toContain("return n + 2;");
+  });
+
+  it("preserves mixed private, shared and data functions in a Vite TypeScript production build", async () => {
+    const { build } = await import("vite");
+    const { rmSync } = await import("node:fs");
+    const root = mkdtempSync(join(tmpdir(), "private-vm-vite-"));
+    try {
+      writeFileSync(join(root, "entry.ts"), `
+        /*! @obfuscate:data */ export const rates = [1, 3, 5];
+        /*! @obfuscate:vm */ export function rate(i: number) { return rates[i]; }
+        ${marked}
+        export function price(n: number) {
+          let total = 0;
+          for (let i = 0; i < n; i++) total += Math.max(rate(i % 3), 2);
+          return total;
+        }
+        export function doubled(n: number) { return n * 2; }
+      `);
+      await build({
+        root, configFile: false, logLevel: "silent",
+        plugins: [unpluginObfuscate.vite({ privateVmFns: ["doubled"] })],
+        build: { minify: false, lib: { entry: join(root, "entry.ts"), formats: ["es"], fileName: () => "out.mjs" } },
+      });
+      const output = join(root, "dist/out.mjs");
+      const code = readFileSync(output, "utf8");
+      expect(code.match(/function _vmPrivate\d*\(/g)).toHaveLength(2);
+      expect(code).toContain("function __vm0(");
+      const mod = await import(pathToFileURL(output).href);
+      expect(mod.rates).toEqual([1, 3, 5]);
+      for (let n = 0; n <= 40; n++) {
+        expect(mod.price(n)).toBe(Array.from({ length: n }, (_, i) => [2, 3, 5][i % 3]).reduce((a,b) => a+b, 0));
+        expect(mod.doubled(n)).toBe(2 * n);
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});

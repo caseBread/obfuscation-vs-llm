@@ -9,6 +9,7 @@
 //   import obfuscate from 'obfuscate-vm/vite'
 //   export default defineConfig({ plugins: [obfuscate({ level: 'E', include: ['src/game/**'] })] })
 
+import { isAbsolute, relative } from "node:path";
 import { createUnplugin } from "unplugin";
 import { createFilter, type FilterPattern } from "@rollup/pluginutils";
 import { obfuscate, collectAnnotated, type Level } from "./obf/transform.js";
@@ -24,6 +25,8 @@ export interface ObfuscatePluginOptions {
   annotations?: boolean;
   /** Explicit kernel function names to virtualize (merged with annotations). */
   vmFns?: string[];
+  /** Named functions that each get a dedicated instruction set. */
+  privateVmFns?: string[];
   /** Explicit data export names to virtualize for level E (merged with annotations). */
   dataExports?: string[];
   /** Log each module's transform decisions. Default: false. */
@@ -49,9 +52,14 @@ export const unpluginObfuscate = createUnplugin((raw: ObfuscatePluginOptions = {
       const ann = raw.annotations === false ? { vmFns: [], dataExports: [] } : collectAnnotated(code);
       const vmFns = [...new Set([...(raw.vmFns ?? []), ...ann.vmFns])];
       const dataExports = [...new Set([...(raw.dataExports ?? []), ...ann.dataExports])];
-      if (vmFns.length === 0 && dataExports.length === 0) return null;
+      const privateAnnotations = raw.annotations !== false && code.includes("@obfuscate:vm-private");
+      if (!vmFns.length && !dataExports.length && !raw.privateVmFns?.length && !privateAnnotations) return null;
       try {
-        const { code: out, log } = obfuscate(code, level, { vmFns, dataExports });
+        const moduleId = (isAbsolute(id) ? relative(process.cwd(), id) : id).replaceAll("\\", "/");
+        const { code: out, log } = obfuscate(code, level, {
+          vmFns, dataExports, privateAnnotations, privateVmFns: raw.privateVmFns, moduleId,
+        });
+        if (!log.length && !vmFns.length && !dataExports.length) return null;
         if (raw.verbose) for (const l of log) console.log(`[obfuscate] ${id}: ${l}`);
         return { code: out, map: null };
       } catch (e) {

@@ -8,9 +8,10 @@
 //      literal structure vanishes from the source.
 
 import { parse } from "@babel/parser";
-import _traverse from "@babel/traverse";
+import _traverse, { type NodePath } from "@babel/traverse";
 import _generate from "@babel/generator";
 import * as t from "@babel/types";
+import { specializeVM } from "../vm/private-pattern.js";
 import { compileFunction, CompileError } from "../vm/compile.js";
 import { emitRuntimeSource, keyFromSeed, encodeBytecode, emitDecoderSource } from "../vm/runtime.js";
 
@@ -21,6 +22,9 @@ export type Level = "A" | "D" | "E";
 
 export interface ObfOptions {
   vmFns?: string[]; // kernel function names to virtualize (D, E)
+  privateVmFns?: string[];
+  privateAnnotations?: boolean;
+  moduleId?: string; // stable module identity used for per-function VM patterns
   dataExports?: string[]; // const export names to data-virtualize (E only)
   seed?: string; // when set, bytecode is key-encoded and decoded inline (interpreter obfuscation)
 }
@@ -56,12 +60,18 @@ function vmCall(
   caps: string[],
   paramNames: string[],
   key: [number, number] | null,
+  runtimeName = "__vm0",
 ): string {
   const K = "[" + consts.map(serializeConst).join(",") + "]";
   const bcText = key
     ? `${DECODER}(${JSON.stringify(encodeBytecode(bc, key[0], key[1]))})`
     : JSON.stringify(bc);
-  return `__vm0(${bcText},${K},[${caps.join(",")}],[${paramNames.join(",")}])`;
+  return `${runtimeName}(${bcText},${K},[${caps.join(",")}],[${paramNames.join(",")}])`;
+}
+
+function hasFunctionTag(path: NodePath<t.FunctionDeclaration>, tag: RegExp): boolean {
+  const owner = t.isExportDeclaration(path.parent) ? path.parent : null;
+  return [path.node, owner].some(node => node?.leadingComments?.some(c => tag.test(c.value)));
 }
 
 /**
@@ -83,8 +93,7 @@ export function collectAnnotated(src: string): { vmFns: string[]; dataExports: s
     FunctionDeclaration(path) {
       const name = path.node.id?.name;
       if (!name) return;
-      const parent = path.parent; // ExportNamedDeclaration wraps `export function`
-      if (has(path.node, "@obfuscate:vm") || has(parent, "@obfuscate:vm")) vmFns.push(name);
+      if (hasFunctionTag(path, /@obfuscate:vm(?![\w:-])/)) vmFns.push(name);
     },
     VariableDeclaration(path) {
       const tagged = has(path.node, "@obfuscate:data") || has(path.parent, "@obfuscate:data");
@@ -102,11 +111,15 @@ export function obfuscate(src: string, level: Level, opts: ObfOptions = {}): Obf
   const dataExports = level === "E" ? opts.dataExports ?? [] : [];
   const key = level !== "A" && opts.seed ? keyFromSeed(opts.seed) : null;
   let used = false;
+  const privateRuntimes: t.FunctionDeclaration[] = [];
 
   traverse(ast, {
     FunctionDeclaration(path) {
       const name = path.node.id?.name;
-      if (!name || !vmFns.includes(name)) return;
+      if (!name || level === "A") return;
+      const privateVM = opts.privateVmFns?.includes(name) ||
+        (opts.privateAnnotations && hasFunctionTag(path, /@obfuscate:vm-private(?![\w:-])/));
+      if (!privateVM && !vmFns.includes(name)) return;
       const params = path.node.params.map((p) => (t.isIdentifier(p) ? p.name : null));
       if (params.some((p) => p === null)) {
         log.push(`fallback ${name}: non-simple param`);
@@ -114,9 +127,20 @@ export function obfuscate(src: string, level: Level, opts: ObfOptions = {}): Obf
       }
       try {
         const prog = compileFunction(path.node);
-        const call = vmCall(prog.bc, prog.consts, prog.caps, params as string[], key);
+        let words = prog.bc;
+        let runtimeName = "__vm0";
+        if (privateVM) {
+          const id = path.scope.generateUidIdentifier("vmPrivate");
+          const identity = JSON.stringify([opts.seed, opts.moduleId, name, id.name]);
+          const pattern = specializeVM(words, id, identity);
+          privateRuntimes.push(pattern.runtime);
+          words = pattern.words;
+          runtimeName = id.name;
+        } else {
+          used = true;
+        }
+        const call = vmCall(words, prog.consts, prog.caps, params as string[], privateVM ? null : key, runtimeName);
         path.node.body = t.blockStatement([t.returnStatement(parseExpr(call))]);
-        used = true;
         log.push(`vm ${name} (bc=${prog.bc.length}, consts=${prog.consts.length}, caps=[${prog.caps.join(",")}])`);
       } catch (e) {
         if (e instanceof CompileError) log.push(`fallback ${name}: ${e.message}`);
@@ -139,6 +163,7 @@ export function obfuscate(src: string, level: Level, opts: ObfOptions = {}): Obf
     },
   });
 
+  ast.program.body.unshift(...privateRuntimes);
   const body = generate(ast, { comments: false, compact: false }).code;
   let runtime = "";
   if (used) {
