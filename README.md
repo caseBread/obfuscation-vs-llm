@@ -108,17 +108,24 @@ indicative.)
 
 ## Use as a bundler plugin
 
-`src/plugin.ts` wraps the engine as an [unplugin](https://unplugin.unjs.io/) —
-one function in the build config, works across Vite / Rollup / webpack /
-esbuild / Rspack. The user sets `level` and `include`; targets come from
-`@obfuscate:vm` / `@obfuscate:data` annotations (or explicit `vmFns` /
-`dataExports`). A module that fails to transform is left untouched. See
-`examples/vite.config.ts` and `examples/next.config.js` (client bundles only).
+Install with `npm install -D obfuscate-vm` on Node.js 22.13 or later.
+The package supports Vite, Rollup, webpack, esbuild and Rspack.
 
 ```ts
+import { defineConfig } from "vite";
 import obfuscate from "obfuscate-vm/vite";
-export default defineConfig({ plugins: [obfuscate({ level: "E", include: ["src/game/**"] })] });
+
+export default defineConfig({
+  plugins: [obfuscate({ vmScope: "all", include: ["src/pages/checkout/**"], verbose: true })],
+});
 ```
+
+This configuration tries every supported function in the checkout directory.
+Omit `include` to cover application modules across the build. To select functions
+by name or annotation, use the default `vmScope: "selected"`. The build log shows
+which functions were transformed and which fell back to JavaScript.
+See the [package guide](packages/obfuscate-vm/README.md) for data selection,
+interpreter options and a Next.js example.
 
 ### Per-function VM rules
 
